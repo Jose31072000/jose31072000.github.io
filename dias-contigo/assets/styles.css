@@ -281,9 +281,9 @@ button:disabled,
   border: 0;
   background: transparent;
   border-radius: 999px;
-  min-width: 40px;
-  min-height: 32px;
-  padding: 4px 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 10px;
   font-family: var(--display);
   font-weight: 650;
   color: var(--soft);
@@ -299,7 +299,8 @@ button:disabled,
   background: #efe2d6;
   color: #3f2a22;
   border-radius: 999px;
-  padding: 8px 14px;
+  padding: 10px 16px;
+  min-height: 44px;
   font-family: var(--display);
   font-weight: 650;
   font-size: 0.95rem;
@@ -509,7 +510,7 @@ h1 {
 
 .screen {
   height: auto;
-  min-height: 640px;
+  min-height: 0;
   border-radius: 34px;
   overflow: hidden;
   position: relative;
@@ -523,25 +524,28 @@ h1 {
 
 .island {
   position: absolute;
-  top: 10px;
+  top: 11px;
   left: 50%;
-  width: 92px;
-  height: 26px;
+  width: 56px;
+  height: 22px;
   transform: translateX(-50%);
   background: #0a0a0a;
   border-radius: 20px;
-  z-index: 4;
+  z-index: 3;
+  pointer-events: none;
 }
 
 .status {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 16px 0;
+  gap: 8px;
+  padding: 12px 14px 0;
   font-size: 12px;
+  line-height: 1.4;
   font-weight: 800;
   position: relative;
-  z-index: 2;
+  z-index: 4;
 }
 
 .status-icons {
@@ -690,7 +694,8 @@ h1 {
 }
 
 .kicker {
-  font-size: 10px;
+  font-size: 12px;
+  line-height: 1.4;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   font-weight: 800;
@@ -704,7 +709,8 @@ h1 {
 }
 
 .step-meta {
-  font-size: 11px;
+  font-size: 12px;
+  line-height: 1.4;
   color: var(--soft);
 }
 
@@ -743,7 +749,8 @@ h1 {
 .eg-in {
   margin-top: auto;
   text-align: center;
-  font-size: 10px;
+  font-size: 12px;
+  line-height: 1.4;
   font-weight: 800;
   color: var(--soft);
   letter-spacing: 0.02em;
@@ -1159,6 +1166,12 @@ h1 {
 
 .rest-row > * {
   min-width: 0;
+}
+
+.rest-row > img,
+.rest-row > .mini-pup,
+.rest-row > div:first-child {
+  flex: none;
 }
 
 .rest-row .mascot {
@@ -1782,13 +1795,34 @@ details p {
 .grow-row .g3 .pup-photo { height: 90%; }
 .grow-row .g4 .pup-photo { height: 100%; }
 
-.charm {
+.pup-slot > .charm {
   position: absolute;
   z-index: 2;
-  right: 6%;
-  bottom: 12%;
+  right: 0;
+  bottom: 14px;
+  left: auto;
+  width: 28px;
+  height: 28px;
+  max-width: 32px;
+  max-height: 32px;
+  margin: 0;
+  display: block;
+}
+
+.grow-row .g3 > .pup-slot > .charm {
+  right: 2px;
+  bottom: 22px;
   width: 26px;
-  height: 26px;
+  height: 20px;
+}
+
+.grow-row .g4 > .pup-slot > .charm {
+  left: 0;
+  right: auto;
+  bottom: 28px;
+  z-index: 0;
+  width: 24px;
+  height: 28px;
 }
 
 .ob-photo {
@@ -1904,17 +1938,6 @@ details p {
   text-align: center;
   min-width: 0;
 }
-
-.grow-row svg {
-  display: block;
-  margin: 0 auto 6px;
-  height: auto;
-}
-
-.grow-row .g1 svg { width: 52%; }
-.grow-row .g2 svg { width: 68%; }
-.grow-row .g3 svg { width: 84%; }
-.grow-row .g4 svg { width: 100%; }
 
 .grow-row p {
   font-size: 0.78rem;
@@ -2057,4 +2080,112 @@ details p {
   100% { transform: scaleY(1); }
   90%,
   94% { transform: scaleY(0.08); }
+}
+
+body,
+.hero-stack,
+.anti,
+h1,
+.lede,
+.scope,
+p,
+li,
+button,
+summary,
+a {
+  overflow-wrap: anywhere;
+}
+
+.scope,
+.soon-note,
+.here,
+.eg,
+.eg-in,
+.hint,
+.quiet,
+.grow-row p,
+.who-line,
+.proposal,
+.draft-pill,
+.breed span,
+.app-sub,
+.hello,
+.moment-list li,
+.week li,
+.legend,
+.stat span {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.brand {
+  min-height: 44px;
+}
+
+.navlinks a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 6px;
+}
+
+.age-picks button,
+.ob-pups button,
+.breed {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+summary {
+  min-height: 44px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.moment-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.moment-list li {
+  background: #fff;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-weight: 800;
+}
+
+.hero-actions {
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (max-width: 420px) {
+  #inicio.section {
+    padding-top: 12px;
+    padding-bottom: 16px;
+  }
+
+  .anti {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .hero-stack h1 {
+    font-size: 1.45rem;
+    line-height: 1.2;
+  }
+
+  .hero-stack .lede,
+  .scope {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-top: 8px;
+  }
 }

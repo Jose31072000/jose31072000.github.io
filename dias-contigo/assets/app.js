@@ -20,6 +20,16 @@
     try {
       localStorage.setItem(KEY, next);
     } catch (err) {}
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) {
+      meta.setAttribute("content", next === "en"
+        ? "An app for mothers and fathers of children ages 0 to 7. A daily plan to stay present, together or apart."
+        : "App para madres y padres de niños de 0 a 7 años. Un plan diario para estar presentes, juntos o a distancia.");
+    }
+    var labeled = document.querySelectorAll("[data-aria-es]");
+    for (var a = 0; a < labeled.length; a++) {
+      labeled[a].setAttribute("aria-label", labeled[a].getAttribute(next === "en" ? "data-aria-en" : "data-aria-es"));
+    }
     renderPlan();
     paintBreed((ob && ob.getAttribute("data-breed")) || "miel");
   }
