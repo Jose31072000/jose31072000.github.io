@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fff4ea">
+  <meta name="description" content="Borrador local de Días Contigo: momentos felices con tu hijo. La IA arma el plan de cada padre.">
+  <title>Días Contigo — Momentos felices con tu hijo (borrador)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='18' cy='26' rx='8' ry='12' fill='%23E09A2E' transform='rotate(-25 18 26)'/%3E%3Cellipse cx='46' cy='26' rx='8' ry='12' fill='%23E09A2E' transform='rotate(25 46 26)'/%3E%3Ccircle cx='32' cy='34' r='16' fill='%23F6C453'/%3E%3Cellipse cx='32' cy='40' rx='8' ry='6' fill='%23FFF1CC'/%3E%3Cellipse cx='32' cy='38' rx='3' ry='2' fill='%234A3228'/%3E%3Ccircle cx='26' cy='32' r='2' fill='%232A160F'/%3E%3Ccircle cx='38' cy='32' r='2' fill='%232A160F'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("dc-lang");
+        if (saved === "en") {
+          document.documentElement.lang = "en";
+          document.documentElement.setAttribute("data-lang", "en");
+        } else {
+          document.documentElement.setAttribute("data-lang", "es");
+        }
+      } catch (err) {
+        document.documentElement.setAttribute("data-lang", "es");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+  </div>
+
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="pup-mark" viewBox="0 0 32 32">
+      <ellipse cx="8" cy="13" rx="4" ry="6" fill="#E09A2E" transform="rotate(-24 8 13)"/>
+      <ellipse cx="24" cy="13" rx="4" ry="6" fill="#E09A2E" transform="rotate(24 24 13)"/>
+      <circle cx="16" cy="18" r="8" fill="#F6C453"/>
+      <ellipse cx="16" cy="21" rx="4" ry="3" fill="#FFF1CC"/>
+      <ellipse cx="16" cy="20" rx="1.6" ry="1.2" fill="#4A3228"/>
+      <circle cx="13" cy="17" r="1.1" fill="#2A160F"/>
+      <circle cx="19" cy="17" r="1.1" fill="#2A160F"/>
+    </symbol>
+    <symbol id="flame" viewBox="0 0 48 64">
+      <path fill="#FF7A2F" d="M24 2c2 10 8 14 10 24 3 12 8 16 8 26 0 10-8 12-18 12S6 62 6 52c0-10 5-16 8-26C16 16 20 12 24 2z"/>
+      <path fill="#FFD56A" d="M24 26c1 7 5 10 6 16 1 6 1 10 1 14 0 5-3 8-7 8s-7-3-7-8c0-4 1-8 2-14 1-6 4-9 5-16z"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 24 24">
+      <path fill="#5C6B82" d="M14.5 3.2a7.2 7.2 0 1 0 6.2 10.6A6.4 6.4 0 1 1 14.5 3.2z"/>
+    </symbol>
+    <symbol id="lv-paw" viewBox="0 0 48 48">
+      <ellipse cx="24" cy="30" rx="8" ry="9" fill="#C47848"/>
+      <ellipse cx="13" cy="18" rx="4" ry="5.5" fill="#C47848"/>
+      <ellipse cx="20" cy="13" rx="4" ry="5.5" fill="#C47848"/>
+      <ellipse cx="28" cy="13" rx="4" ry="5.5" fill="#C47848"/>
+      <ellipse cx="35" cy="18" rx="4" ry="5.5" fill="#C47848"/>
+    </symbol>
+    <symbol id="lv-walk" viewBox="0 0 48 48">
+      <ellipse cx="16" cy="30" rx="6" ry="7" fill="#E09A2E"/>
+      <ellipse cx="10" cy="20" rx="3" ry="4" fill="#E09A2E"/>
+      <ellipse cx="16" cy="16" rx="3" ry="4" fill="#E09A2E"/>
+      <ellipse cx="22" cy="18" rx="3" ry="4" fill="#E09A2E"/>
+      <ellipse cx="32" cy="22" rx="6" ry="7" fill="#C47848"/>
+      <ellipse cx="26" cy="12" rx="3" ry="4" fill="#C47848"/>
+      <ellipse cx="32" cy="8" rx="3" ry="4" fill="#C47848"/>
+      <ellipse cx="38" cy="12" rx="3" ry="4" fill="#C47848"/>
+    </symbol>
+    <symbol id="lv-play" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="12" fill="#F6C453" stroke="#E09A2E" stroke-width="3"/>
+      <path d="M24 14v20M14 24h20" stroke="#E09A2E" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="lv-buddy" viewBox="0 0 48 48">
+      <circle cx="18" cy="24" r="10" fill="#F6C453"/>
+      <circle cx="30" cy="24" r="10" fill="#E8A56A"/>
+      <circle cx="18" cy="23" r="1.6" fill="#2A160F"/>
+      <circle cx="30" cy="23" r="1.6" fill="#2A160F"/>
+    </symbol>
+    <symbol id="lv-home" viewBox="0 0 48 48">
+      <path d="M8 22 L24 10 L40 22 V38 H30 V28 H18 V38 H8 Z" fill="#F6C453" stroke="#C47848" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="pup-miel" viewBox="0 0 320 360">
+      <ellipse cx="168" cy="336" rx="78" ry="12" fill="#E7C4A4"/>
+      <path d="M98 210c-34-4-50 26-26 46 18 14 40-2 34-20" fill="none" stroke="#E09A2E" stroke-width="16" stroke-linecap="round"/>
+      <ellipse cx="110" cy="252" rx="28" ry="36" fill="#E8B04A"/>
+      <ellipse cx="226" cy="252" rx="28" ry="36" fill="#E8B04A"/>
+      <ellipse cx="168" cy="242" rx="84" ry="68" fill="#F6C453"/>
+      <ellipse cx="168" cy="258" rx="48" ry="36" fill="#FFF1CC"/>
+      <ellipse cx="136" cy="304" rx="24" ry="15" fill="#F6C453" stroke="#E09A2E" stroke-width="3"/>
+      <ellipse cx="204" cy="304" rx="24" ry="15" fill="#F6C453" stroke="#E09A2E" stroke-width="3"/>
+      <ellipse cx="102" cy="126" rx="28" ry="36" fill="#E09A2E" transform="rotate(-28 102 126)"/>
+      <ellipse cx="234" cy="126" rx="28" ry="36" fill="#E09A2E" transform="rotate(28 234 126)"/>
+      <ellipse cx="168" cy="130" rx="74" ry="66" fill="#F6C453"/>
+      <ellipse cx="114" cy="132" rx="12" ry="16" fill="#F6B8A8" transform="rotate(-28 114 132)"/>
+      <ellipse cx="222" cy="132" rx="12" ry="16" fill="#F6B8A8" transform="rotate(28 222 132)"/>
+      <ellipse cx="168" cy="162" rx="34" ry="26" fill="#FFF1CC"/>
+      <ellipse cx="168" cy="154" rx="11" ry="8" fill="#4A3228"/>
+      <path d="M150 170q18 16 36 0" fill="none" stroke="#4A3228" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="142" cy="120" rx="10" ry="12" fill="#2A160F"/>
+      <ellipse cx="194" cy="120" rx="10" ry="12" fill="#2A160F"/>
+      <circle cx="146" cy="116" r="3" fill="#fff"/>
+      <circle cx="198" cy="116" r="3" fill="#fff"/>
+      <ellipse cx="116" cy="148" rx="12" ry="7" fill="#FFB4A2"/>
+      <ellipse cx="220" cy="148" rx="12" ry="7" fill="#FFB4A2"/>
+    </symbol>
+    <symbol id="pup-canela" viewBox="0 0 320 360">
+      <ellipse cx="168" cy="336" rx="78" ry="12" fill="#E7C4A4"/>
+      <path d="M104 214c-30 8-36 40-12 50 16 8 32-8 28-22" fill="none" stroke="#C47848" stroke-width="14" stroke-linecap="round"/>
+      <ellipse cx="168" cy="246" rx="82" ry="64" fill="#E8A56A"/>
+      <ellipse cx="168" cy="260" rx="46" ry="34" fill="#FFE3C8"/>
+      <ellipse cx="136" cy="304" rx="22" ry="14" fill="#E8A56A" stroke="#C47848" stroke-width="3"/>
+      <ellipse cx="202" cy="304" rx="22" ry="14" fill="#E8A56A" stroke="#C47848" stroke-width="3"/>
+      <ellipse cx="96" cy="168" rx="20" ry="48" fill="#C47848" transform="rotate(-12 96 168)"/>
+      <ellipse cx="240" cy="168" rx="20" ry="48" fill="#C47848" transform="rotate(12 240 168)"/>
+      <ellipse cx="168" cy="128" rx="70" ry="62" fill="#E8A56A"/>
+      <ellipse cx="168" cy="164" rx="32" ry="24" fill="#FFE3C8"/>
+      <ellipse cx="168" cy="156" rx="10" ry="7" fill="#4A3228"/>
+      <path d="M152 172q16 12 32 0" fill="none" stroke="#4A3228" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="140" cy="122" rx="10" ry="12" fill="#2A160F"/>
+      <circle cx="144" cy="118" r="3" fill="#fff"/>
+      <path d="M180 124q14-12 28 2" fill="none" stroke="#2A160F" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="118" cy="150" rx="11" ry="7" fill="#FFB4A2"/>
+      <ellipse cx="216" cy="150" rx="11" ry="7" fill="#FFB4A2"/>
+    </symbol>
+    <symbol id="pup-coco" viewBox="0 0 320 360">
+      <ellipse cx="168" cy="336" rx="74" ry="12" fill="#E7C4A4"/>
+      <path d="M108 220c-22 10-20 36-2 40 12 2 20-12 16-22" fill="none" stroke="#6B3E28" stroke-width="14" stroke-linecap="round"/>
+      <ellipse cx="168" cy="248" rx="80" ry="62" fill="#8D5A3C"/>
+      <ellipse cx="168" cy="262" rx="40" ry="32" fill="#F6D7C0"/>
+      <ellipse cx="138" cy="304" rx="22" ry="14" fill="#F6D7C0" stroke="#6B3E28" stroke-width="3"/>
+      <ellipse cx="202" cy="304" rx="22" ry="14" fill="#F6D7C0" stroke="#6B3E28" stroke-width="3"/>
+      <ellipse cx="168" cy="136" rx="68" ry="60" fill="#8D5A3C"/>
+      <ellipse cx="128" cy="78" rx="16" ry="26" fill="#6B3E28" transform="rotate(-12 128 78)"/>
+      <ellipse cx="208" cy="78" rx="16" ry="26" fill="#6B3E28" transform="rotate(12 208 78)"/>
+      <ellipse cx="168" cy="108" rx="16" ry="22" fill="#F6D7C0"/>
+      <ellipse cx="168" cy="164" rx="30" ry="22" fill="#F6D7C0"/>
+      <ellipse cx="168" cy="158" rx="9" ry="6" fill="#3A2418"/>
+      <path d="M154 172q14 8 28 0" fill="none" stroke="#3A2418" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="144" cy="128" rx="8" ry="6" fill="#2A160F"/>
+      <ellipse cx="192" cy="128" rx="8" ry="6" fill="#2A160F"/>
+      <ellipse cx="122" cy="152" rx="10" ry="6" fill="#E8A090"/>
+      <ellipse cx="214" cy="152" rx="10" ry="6" fill="#E8A090"/>
+    </symbol>
+    <symbol id="pup-durazno" viewBox="0 0 320 360">
+      <ellipse cx="168" cy="336" rx="80" ry="12" fill="#E7C4A4"/>
+      <path d="M92 200c-30 0-44 32-18 46 18 10 36-6 30-20" fill="none" stroke="#E08A68" stroke-width="16" stroke-linecap="round"/>
+      <ellipse cx="100" cy="150" rx="26" ry="22" fill="#F8C4A8"/>
+      <ellipse cx="236" cy="150" rx="26" ry="22" fill="#F8C4A8"/>
+      <ellipse cx="168" cy="246" rx="86" ry="66" fill="#F3B08A"/>
+      <ellipse cx="168" cy="262" rx="48" ry="34" fill="#FFE6D8"/>
+      <ellipse cx="136" cy="304" rx="24" ry="15" fill="#F3B08A" stroke="#E08A68" stroke-width="3"/>
+      <ellipse cx="204" cy="304" rx="24" ry="15" fill="#F3B08A" stroke="#E08A68" stroke-width="3"/>
+      <ellipse cx="112" cy="118" rx="22" ry="24" fill="#E08A68"/>
+      <ellipse cx="224" cy="118" rx="22" ry="24" fill="#E08A68"/>
+      <ellipse cx="168" cy="132" rx="76" ry="64" fill="#F3B08A"/>
+      <ellipse cx="168" cy="164" rx="34" ry="24" fill="#FFE6D8"/>
+      <ellipse cx="168" cy="156" rx="10" ry="7" fill="#6B4030"/>
+      <path d="M148 168q20 18 40 0" fill="none" stroke="#6B4030" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M128 124q14-14 28 0" fill="none" stroke="#2A160F" stroke-width="4" stroke-linecap="round"/>
+      <path d="M180 124q14-14 28 0" fill="none" stroke="#2A160F" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="116" cy="148" rx="12" ry="7" fill="#FFB4A2"/>
+      <ellipse cx="220" cy="148" rx="12" ry="7" fill="#FFB4A2"/>
+    </symbol>
+    <symbol id="pup-sleep" viewBox="0 0 320 360">
+      <ellipse cx="168" cy="336" rx="78" ry="12" fill="#E7C4A4"/>
+      <path d="M98 214c-28 6-32 36-10 44 16 6 30-8 24-20" fill="none" stroke="#E09A2E" stroke-width="14" stroke-linecap="round"/>
+      <ellipse cx="168" cy="246" rx="82" ry="64" fill="#F6C453"/>
+      <ellipse cx="168" cy="260" rx="46" ry="32" fill="#FFF1CC"/>
+      <ellipse cx="136" cy="304" rx="22" ry="14" fill="#F6C453" stroke="#E09A2E" stroke-width="3"/>
+      <ellipse cx="204" cy="304" rx="22" ry="14" fill="#F6C453" stroke="#E09A2E" stroke-width="3"/>
+      <ellipse cx="104" cy="128" rx="26" ry="32" fill="#E09A2E" transform="rotate(-20 104 128)"/>
+      <ellipse cx="232" cy="128" rx="26" ry="32" fill="#E09A2E" transform="rotate(20 232 128)"/>
+      <ellipse cx="168" cy="136" rx="70" ry="60" fill="#F6C453"/>
+      <ellipse cx="168" cy="166" rx="30" ry="22" fill="#FFF1CC"/>
+      <ellipse cx="168" cy="160" rx="9" ry="6" fill="#4A3228"/>
+      <path d="M154 174q14 8 28 0" fill="none" stroke="#4A3228" stroke-width="3" stroke-linecap="round"/>
+      <path d="M128 126q14-10 26 0" fill="none" stroke="#2A160F" stroke-width="4" stroke-linecap="round"/>
+      <path d="M182 126q14-10 26 0" fill="none" stroke="#2A160F" stroke-width="4" stroke-linecap="round"/>
+      <text x="230" y="100" fill="#5C6B82" font-family="Nunito, sans-serif" font-size="28" font-weight="800">z</text>
+      <text x="252" y="78" fill="#5C6B82" font-family="Nunito, sans-serif" font-size="18" font-weight="800">z</text>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#contenido">
+    <span data-l="es">Saltar al contenido</span>
+    <span data-l="en">Skip to content</span>
+  </a>
+
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#inicio">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><use href="#pup-mark"/></svg>
+        <span>Días Contigo</span>
+      </a>
+      <nav class="navlinks" aria-label="Secciones / Sections">
+        <a href="#como"><span data-l="es">Cómo funciona</span><span data-l="en">How it works</span></a>
+        <a href="#perrito-modos"><span data-l="es">Perrito</span><span data-l="en">Puppy</span></a>
+        <a href="#privacidad"><span data-l="es">Privacidad</span><span data-l="en">Privacy</span></a>
+        <a href="#preguntas"><span data-l="es">Preguntas</span><span data-l="en">FAQ</span></a>
+      </nav>
+      <p class="draft-pill">
+        <span data-l="es">Borrador</span>
+        <span data-l="en">Draft</span>
+      </p>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" id="lang-es" data-lang-btn="es" aria-pressed="true">ES</button>
+        <button type="button" id="lang-en" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="soon" disabled>
+        <span data-l="es">Muy pronto</span>
+        <span data-l="en">Coming soon</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="section" id="inicio" aria-labelledby="hero-title">
+      <div class="wrap hero-stack">
+        <p class="eyebrow">
+          <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><use href="#pup-mark"/></svg>
+          <span data-l="es">Nuestra misión: hijos más felices</span>
+          <span data-l="en">Our mission: happier kids</span>
+        </p>
+        <h1 id="hero-title">
+          <span data-l="es" class="lb"><span class="mark">Momentos felices</span> con tu hijo.</span>
+          <span data-l="en" class="lb"><span class="mark">Happy moments</span> with your child.</span>
+        </h1>
+        <p class="lede">
+          <span data-l="es">La IA te arma el plan para estar presente.</span>
+          <span data-l="en">The AI builds your plan to be present.</span>
+        </p>
+        <p class="sr" id="pup-desc">
+          <span data-l="es">Miel, perrito original color miel, sentado y sonriendo.</span>
+          <span data-l="en">Miel, an original honey-colored puppy, sitting and smiling.</span>
+        </p>
+        <svg class="hero-pup" viewBox="0 0 320 360" role="img" aria-labelledby="pup-desc">
+          <g class="pup-breathe">
+            <ellipse cx="168" cy="336" rx="78" ry="12" fill="#E7C4A4"/>
+            <g class="pup-tail">
+              <path d="M98 210c-34-4-50 26-26 46 18 14 40-2 34-20" fill="none" stroke="#E09A2E" stroke-width="16" stroke-linecap="round"/>
+            </g>
+            <ellipse cx="110" cy="252" rx="28" ry="36" fill="#E8B04A"/>
+            <ellipse cx="226" cy="252" rx="28" ry="36" fill="#E8B04A"/>
+            <ellipse cx="168" cy="242" rx="84" ry="68" fill="#F6C453"/>
+            <ellipse cx="168" cy="258" rx="48" ry="36" fill="#FFF1CC"/>
+            <ellipse cx="136" cy="304" rx="24" ry="15" fill="#F6C453" stroke="#E09A2E" stroke-width="3"/>
+            <ellipse cx="204" cy="304" rx="24" ry="15" fill="#F6C453" stroke="#E09A2E" stroke-width="3"/>
+            <ellipse cx="102" cy="126" rx="28" ry="36" fill="#E09A2E" transform="rotate(-28 102 126)"/>
+            <ellipse cx="234" cy="126" rx="28" ry="36" fill="#E09A2E" transform="rotate(28 234 126)"/>
+            <ellipse cx="168" cy="130" rx="74" ry="66" fill="#F6C453"/>
+            <ellipse cx="114" cy="132" rx="12" ry="16" fill="#F6B8A8" transform="rotate(-28 114 132)"/>
+            <ellipse cx="222" cy="132" rx="12" ry="16" fill="#F6B8A8" transform="rotate(28 222 132)"/>
+            <ellipse cx="168" cy="162" rx="34" ry="26" fill="#FFF1CC"/>
+            <ellipse cx="168" cy="154" rx="11" ry="8" fill="#4A3228"/>
+            <path d="M150 170q18 16 36 0" fill="none" stroke="#4A3228" stroke-width="3.5" stroke-linecap="round"/>
+            <g class="pup-eye">
+              <ellipse cx="142" cy="120" rx="10" ry="12" fill="#2A160F"/>
+              <circle cx="146" cy="116" r="3" fill="#fff"/>
+            </g>
+            <g class="pup-eye">
+              <ellipse cx="194" cy="120" rx="10" ry="12" fill="#2A160F"/>
+              <circle cx="198" cy="116" r="3" fill="#fff"/>
+            </g>
+            <ellipse cx="116" cy="148" rx="12" ry="7" fill="#FFB4A2"/>
+            <ellipse cx="220" cy="148" rx="12" ry="7" fill="#FFB4A2"/>
+          </g>
+        </svg>
+        <div class="rule">
+          <p>
+            <span data-l="es">Medimos solo lo que haces tú para acompañarlo.</span>
+            <span data-l="en">We measure only what you do to be there.</span>
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="soon lg" disabled>
+            <span data-l="es">Muy pronto</span>
+            <span data-l="en">Coming soon</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="como" aria-labelledby="como-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span data-l="es">Cómo funciona</span><span data-l="en">How it works</span></p>
+          <h2 id="como-title">
+            <span data-l="es">Tu plan en 3 pasos</span>
+            <span data-l="en">Your plan in 3 steps</span>
+          </h2>
+          <p class="lede">
+            <span data-l="es">Pocas preguntas y el plan sale al instante.</span>
+            <span data-l="en">A few questions and the plan is ready.</span>
+          </p>
+        </div>
+        <div class="how-grid">
+          <div class="steps-3">
+            <article class="card">
+              <div class="num" aria-hidden="true">1</div>
+              <h3><span data-l="es">Cuéntanos lo básico</span><span data-l="en">Tell us the basics</span></h3>
+              <p class="lede"><span data-l="es">Días, edad y qué le gusta hacer.</span><span data-l="en">Days, age and what they like to do.</span></p>
+            </article>
+            <article class="card">
+              <div class="num" aria-hidden="true">2</div>
+              <h3><span data-l="es">Recibe tu plan</span><span data-l="en">Get your plan</span></h3>
+              <p class="lede"><span data-l="es">Para tus días juntos y los días apartes.</span><span data-l="en">For your days together and your days apart.</span></p>
+            </article>
+            <article class="card">
+              <div class="num" aria-hidden="true">3</div>
+              <h3><span data-l="es">La IA va contigo</span><span data-l="en">The AI goes with you</span></h3>
+              <p class="lede"><span data-l="es">Antes, durante y después de cada momento.</span><span data-l="en">Before, during and after each moment.</span></p>
+            </article>
+          </div>
+          <figure class="phone-wrap">
+            <div class="phone" id="plan-phone">
+              <span class="side side-s" aria-hidden="true"></span>
+              <span class="side side-u" aria-hidden="true"></span>
+              <span class="side side-d" aria-hidden="true"></span>
+              <span class="side side-p" aria-hidden="true"></span>
+              <div class="screen">
+                <div class="island" aria-hidden="true"></div>
+                <div class="confetti" data-confetti aria-hidden="true"></div>
+                <div class="status" aria-hidden="true">
+                  <span>9:41</span>
+                  <span class="status-icons">
+                    <svg width="15" height="12" viewBox="0 0 15 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="0.6" fill="#2A160F"/><rect x="4" y="4" width="3" height="8" rx="0.6" fill="#2A160F"/><rect x="8" y="1" width="3" height="11" rx="0.6" fill="#2A160F"/></svg>
+                    <svg width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><rect x="0.5" y="0.5" width="15" height="9" rx="2" fill="none" stroke="#2A160F"/><rect x="2" y="2" width="10" height="6" rx="1" fill="#2A160F"/></svg>
+                  </span>
+                </div>
+                <div class="app">
+                  <p class="hello"><span data-l="es">Hola</span><span data-l="en">Hi</span></p>
+                  <p class="app-title"><span data-l="es">Tu plan de hoy</span><span data-l="en">Today’s plan</span></p>
+                  <p class="app-sub"><span data-l="es">Sábado con Mateo (4)</span><span data-l="en">Saturday with Mateo (4)</span></p>
+                  <div class="pills">
+                    <span class="pill"><svg class="flame" viewBox="0 0 48 64" aria-hidden="true"><use href="#flame"/></svg> <span data-l="es">5 días</span><span data-l="en">5 days</span></span>
+                    <span class="pill"><strong data-points>65</strong> <span data-l="es">puntos</span><span data-l="en">points</span></span>
+                    <span class="pill"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><use href="#lv-paw"/></svg> <span data-l="es">Nv. 2 · Paseo</span><span data-l="en">Lv. 2 · Walk</span></span>
+                  </div>
+                  <div class="bar live" data-daily-live role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1">
+                    <span data-daily-bar style="--w:33%"></span>
+                  </div>
+                  <p class="hint">
+                    <span data-l="es"><span data-done-count>1</span> de 3 hoy · toca un paso</span>
+                    <span data-l="en"><span data-done-count>1</span> of 3 today · tap a step</span>
+                  </p>
+                  <div class="steps-mini">
+                    <button type="button" class="step is-done" id="step-before" data-step data-award="5" aria-pressed="true">
+                      <span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8.5 6.2 12 13 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="step-copy">
+                        <span class="kicker"><span data-l="es">Antes</span><span data-l="en">Before</span></span>
+                        <span class="step-name"><span data-l="es">Saca las pinturas</span><span data-l="en">Set out the paints</span></span>
+                        <span class="step-meta">2 min</span>
+                      </span>
+                      <span class="pts">+5</span>
+                    </button>
+                    <button type="button" class="step" id="step-during" data-step data-award="10" aria-pressed="false">
+                      <span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8.5 6.2 12 13 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="step-copy">
+                        <span class="kicker"><span data-l="es">Durante</span><span data-l="en">During</span></span>
+                        <span class="step-name"><span data-l="es">Pintar juntos</span><span data-l="en">Paint together</span></span>
+                        <span class="step-meta">15 min</span>
+                      </span>
+                      <span class="pts">+10</span>
+                    </button>
+                    <button type="button" class="step" id="step-after" data-step data-award="5" aria-pressed="false">
+                      <span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8.5 6.2 12 13 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                      <span class="step-copy">
+                        <span class="kicker"><span data-l="es">Después</span><span data-l="en">After</span></span>
+                        <span class="step-name"><span data-l="es">Check-in de 10 s</span><span data-l="en">10-second check-in</span></span>
+                        <span class="step-meta"><span data-l="es">Un respiro</span><span data-l="en">A breath</span></span>
+                      </span>
+                      <span class="pts">+5</span>
+                    </button>
+                  </div>
+                  <div class="family">
+                    <p><span data-l="es">Meta familiar: leer un cuento nuevo</span><span data-l="en">Family goal: read a new story</span></p>
+                    <div class="bar grow" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3">
+                      <span style="--w:60%"></span>
+                    </div>
+                    <p class="quiet"><span data-l="es">Total 3 de 5. Nunca muestra quién hizo qué.</span><span data-l="en">Total 3 of 5. It never shows who did what.</span></p>
+                  </div>
+                  <p class="eg-in"><span data-l="es">Ejemplo ilustrativo</span><span data-l="en">Illustrative example</span></p>
+                </div>
+                <div class="home-ind" aria-hidden="true"></div>
+              </div>
+            </div>
+            <figcaption class="eg">
+              <span data-l="es">Ejemplo ilustrativo del plan, la racha y los puntos.</span>
+              <span data-l="en">Illustrative example of the plan, streak and points.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="perrito-modos" aria-labelledby="perrito-title">
+      <div class="panel wrap">
+        <div class="section-head">
+          <p class="eyebrow"><span data-l="es">Tu perrito</span><span data-l="en">Your puppy</span></p>
+          <h2 id="perrito-title">
+            <span data-l="es">Elige tu perrito</span>
+            <span data-l="en">Choose your puppy</span>
+          </h2>
+          <p class="lede">
+            <span data-l="es">Tú lo eliges, y crece con la edad de tu hijo.</span>
+            <span data-l="en">You choose it, and it grows with your child’s age.</span>
+          </p>
+        </div>
+
+        <div class="breeds" role="group" aria-label="Perritos / Puppies">
+          <button type="button" class="breed" data-breed-btn="miel" aria-pressed="true">
+            <svg viewBox="0 0 320 360" aria-hidden="true"><use href="#pup-miel"/></svg>
+            <b>Miel</b>
+            <span><span data-l="es">Feliz</span><span data-l="en">Happy</span></span>
+          </button>
+          <button type="button" class="breed" data-breed-btn="canela" aria-pressed="false">
+            <svg viewBox="0 0 320 360" aria-hidden="true"><use href="#pup-canela"/></svg>
+            <b>Canela</b>
+            <span><span data-l="es">Guiño</span><span data-l="en">Wink</span></span>
+          </button>
+          <button type="button" class="breed" data-breed-btn="coco" aria-pressed="false">
+            <svg viewBox="0 0 320 360" aria-hidden="true"><use href="#pup-coco"/></svg>
+            <b>Coco</b>
+            <span><span data-l="es">Calma</span><span data-l="en">Calm</span></span>
+          </button>
+          <button type="button" class="breed" data-breed-btn="durazno" aria-pressed="false">
+            <svg viewBox="0 0 320 360" aria-hidden="true"><use href="#pup-durazno"/></svg>
+            <b>Durazno</b>
+            <span><span data-l="es">Festejo</span><span data-l="en">Cheer</span></span>
+          </button>
+        </div>
+
+        <ol class="grow-row">
+          <li class="g1">
+            <svg viewBox="0 0 320 360" aria-hidden="true"><use href="#pup-miel"/></svg>
+            <p>0–2<br><span data-l="es">Bebé</span><span data-l="en">Baby</span></p>
+          </li>
+          <li class="g2">
+            <svg viewBox="0 0 320 360" aria-hidden="true"><use href="#pup-miel"/></svg>
+            <p>3–5<br><span data-l="es">Peque</span><span data-l="en">Little</span></p>
+          </li>
+          <li class="g3">
+            <svg viewBox="0 0 320 360" aria-hidden="true"><use href="#pup-miel"/></svg>
+            <p>6–12<br><span data-l="es">Niño</span><span data-l="en">Child</span></p>
+          </li>
+          <li class="g4">
+            <svg viewBox="0 0 320 360" aria-hidden="true"><use href="#pup-miel"/></svg>
+            <p>13+<br><span data-l="es">Mayor</span><span data-l="en">Teen</span></p>
+          </li>
+        </ol>
+        <p class="lede" style="margin-inline:auto">
+          <span data-l="es">Cachorro con los pequeños y más grande al crecer; con adolescentes, también tienen que querer.</span>
+          <span data-l="en">A puppy for little ones and bigger as they grow; with teens, they also have to want to take part.</span>
+        </p>
+
+        <figure class="phone-wrap" style="margin-top:22px">
+          <div class="phone fit">
+            <span class="side side-s" aria-hidden="true"></span>
+            <span class="side side-u" aria-hidden="true"></span>
+            <span class="side side-d" aria-hidden="true"></span>
+            <span class="side side-p" aria-hidden="true"></span>
+            <div class="screen">
+              <div class="island" aria-hidden="true"></div>
+              <div class="status" aria-hidden="true"><span>9:41</span><span></span></div>
+              <div class="ob" data-ob data-breed="miel" data-size="2">
+                <p class="app-title"><span data-l="es">Elige tu perrito</span><span data-l="en">Choose your puppy</span></p>
+                <div class="ob-pups" role="group" aria-label="Perrito del onboarding">
+                  <button type="button" data-breed-btn="miel" aria-pressed="true" aria-label="Miel"><svg viewBox="0 0 320 360" aria-hidden="true"><use href="#pup-miel"/></svg></button>
+                  <button type="button" data-breed-btn="canela" aria-pressed="false" aria-label="Canela"><svg viewBox="0 0 320 360" aria-hidden="true"><use href="#pup-canela"/></svg></button>
+                  <button type="button" data-breed-btn="coco" aria-pressed="false" aria-label="Coco"><svg viewBox="0 0 320 360" aria-hidden="true"><use href="#pup-coco"/></svg></button>
+                  <button type="button" data-breed-btn="durazno" aria-pressed="false" aria-label="Durazno"><svg viewBox="0 0 320 360" aria-hidden="true"><use href="#pup-durazno"/></svg></button>
+                </div>
+                <p class="hint"><span data-l="es">Edad de tu hijo</span><span data-l="en">Your child’s age</span></p>
+                <div class="age-picks" role="group" aria-label="Edad / Age">
+                  <button type="button" data-age-btn="1" aria-pressed="false">0–2</button>
+                  <button type="button" data-age-btn="2" aria-pressed="true">3–5</button>
+                  <button type="button" data-age-btn="3" aria-pressed="false">6–12</button>
+                  <button type="button" data-age-btn="4" aria-pressed="false">13+</button>
+                </div>
+                <div class="ob-stage">
+                  <svg class="ob-art" data-art="miel" viewBox="0 0 320 360" aria-hidden="true"><use href="#pup-miel"/></svg>
+                  <svg class="ob-art" data-art="canela" viewBox="0 0 320 360" aria-hidden="true"><use href="#pup-canela"/></svg>
+                  <svg class="ob-art" data-art="coco" viewBox="0 0 320 360" aria-hidden="true"><use href="#pup-coco"/></svg>
+                  <svg class="ob-art" data-art="durazno" viewBox="0 0 320 360" aria-hidden="true"><use href="#pup-durazno"/></svg>
+                </div>
+                <p class="eg-in"><span data-l="es">Ejemplo ilustrativo</span><span data-l="en">Illustrative example</span></p>
+              </div>
+              <div class="home-ind" aria-hidden="true"></div>
+            </div>
+          </div>
+          <figcaption class="eg">
+            <span data-l="es">Ejemplo ilustrativo: eliges perrito y edad. No se guarda nada.</span>
+            <span data-l="en">Illustrative example: you pick a puppy and an age. Nothing is saved.</span>
+          </figcaption>
+        </figure>
+
+        <div class="modes" style="margin-top:22px">
+          <article class="card mode mode-couple">
+            <p class="mode-k"><span data-l="es">Modo 1</span><span data-l="en">Mode 1</span></p>
+            <h3><span data-l="es">En pareja</span><span data-l="en">Together</span></h3>
+            <p><span data-l="es">Se ve solo el progreso total, nunca quién hizo qué.</span><span data-l="en">You see only the total progress, never who did what.</span></p>
+            <div class="share">
+              <h4><span data-l="es">Paseo en familia · 3 de 5</span><span data-l="en">Family walk · 3 of 5</span></h4>
+              <div class="bar grow" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3">
+                <span style="--w:60%"></span>
+              </div>
+              <p class="footnote"><span data-l="es">Sin nombres.</span><span data-l="en">No names.</span></p>
+            </div>
+          </article>
+          <article class="card mode mode-solo">
+            <p class="mode-k"><span data-l="es">Modo 2</span><span data-l="en">Mode 2</span></p>
+            <h3><span data-l="es">Individual</span><span data-l="en">Solo</span></h3>
+            <p><span data-l="es">Tu plan funciona aunque el otro progenitor no entre.</span><span data-l="en">Your plan works even if the other parent never joins.</span></p>
+            <div class="solo-stats">
+              <div class="stat">
+                <svg class="flame" viewBox="0 0 48 64" aria-hidden="true" style="margin:0 auto"><use href="#flame"/></svg>
+                <b>5</b>
+                <span><span data-l="es">Tu racha</span><span data-l="en">Your streak</span></span>
+              </div>
+              <div class="stat"><b>65</b><span><span data-l="es">Tus puntos</span><span data-l="en">Your points</span></span></div>
+              <div class="stat"><b><span data-l="es">Paseo</span><span data-l="en">Walk</span></b><span><span data-l="es">Tu nivel</span><span data-l="en">Your level</span></span></div>
+            </div>
+          </article>
+        </div>
+        <p class="eg"><span data-l="es">Ejemplo ilustrativo. No hay rankings entre padres.</span><span data-l="en">Illustrative example. There are no rankings between parents.</span></p>
+
+        <div class="levels-head">
+          <p class="proposal"><span data-l="es">Propuesta</span><span data-l="en">Proposal</span></p>
+          <h3><span data-l="es">Cinco niveles con tu perrito</span><span data-l="en">Five levels with your puppy</span></h3>
+        </div>
+        <p class="lede">
+          <span data-l="es">Subes por los momentos que haces tú.</span>
+          <span data-l="en">You level up for the moments you make.</span>
+        </p>
+        <ol class="path">
+          <li>
+            <span class="stone"><svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true"><use href="#lv-paw"/></svg></span>
+            <span class="lv-name">1 · <span data-l="es">Huella</span><span data-l="en">Paw</span></span>
+          </li>
+          <li class="is-now">
+            <span class="stone"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><use href="#lv-walk"/></svg></span>
+            <span>
+              <span class="lv-name">2 · <span data-l="es">Paseo</span><span data-l="en">Walk</span></span>
+              <span class="here"><span data-l="es">Estás aquí</span><span data-l="en">You are here</span></span>
+            </span>
+          </li>
+          <li>
+            <span class="stone"><svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true"><use href="#lv-play"/></svg></span>
+            <span class="lv-name">3 · <span data-l="es">Juego</span><span data-l="en">Play</span></span>
+          </li>
+          <li>
+            <span class="stone"><svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true"><use href="#lv-buddy"/></svg></span>
+            <span class="lv-name">4 · <span data-l="es">Compañero</span><span data-l="en">Buddy</span></span>
+          </li>
+          <li>
+            <span class="stone"><svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true"><use href="#lv-home"/></svg></span>
+            <span class="lv-name">5 · <span data-l="es">Casa</span><span data-l="en">Home</span></span>
+          </li>
+        </ol>
+
+        <article class="card week-card">
+          <h3><span data-l="es">Si no te toca, la racha descansa.</span><span data-l="en">If it’s not your day, the streak rests.</span></h3>
+          <p>
+            <span data-l="es">Descansa en lugar de romperse.</span>
+            <span data-l="en">It rests instead of breaking.</span>
+          </p>
+          <div class="rest-row">
+            <svg class="mascot" viewBox="0 0 320 360" aria-hidden="true"><use href="#pup-sleep"/></svg>
+            <p>
+              <span class="sr" data-l="es">Perrito durmiendo en un día de descanso.</span>
+              <span class="sr" data-l="en">Puppy sleeping on a rest day.</span>
+              <span data-l="es">Presencia, no culpa.</span>
+              <span data-l="en">Presence, not guilt.</span>
+            </p>
+          </div>
+          <p class="eg"><span data-l="es">Ejemplo ilustrativo de tu calendario.</span><span data-l="en">Illustrative example of your calendar.</span></p>
+        </article>
+
+        <p class="north">
+          <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><use href="#pup-mark"/></svg>
+          <span>
+            <span data-l="es">Aquí nunca medimos el cariño de tu hijo.</span>
+            <span data-l="en">Here, we never measure your child's love.</span>
+          </span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="coordina" aria-labelledby="coord-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="coord-title">
+            <span data-l="es">La IA coordina, sin pelear</span>
+            <span data-l="en">The AI coordinates, no fighting</span>
+          </h2>
+          <p class="lede">
+            <span data-l="es">Cada padre habla solo con la IA.</span>
+            <span data-l="en">Each parent talks only to the AI.</span>
+          </p>
+        </div>
+        <div class="coord">
+          <article>
+            <h3><span data-l="es">Papá o mamá A</span><span data-l="en">Parent A</span></h3>
+            <p><span data-l="es">Solo con la IA.</span><span data-l="en">Only with the AI.</span></p>
+          </article>
+          <div class="coord-mid">
+            <svg class="mascot" viewBox="0 0 320 360" aria-hidden="true" style="width:120px;margin:0 auto 8px"><use href="#pup-coco"/></svg>
+            <h3><span data-l="es">Arma los dos planes</span><span data-l="en">Builds both plans</span></h3>
+            <p><span data-l="es">No cuenta lo que hizo el otro.</span><span data-l="en">It doesn’t report what the other did.</span></p>
+          </div>
+          <article>
+            <h3><span data-l="es">Papá o mamá B</span><span data-l="en">Parent B</span></h3>
+            <p><span data-l="es">Solo con la IA.</span><span data-l="en">Only with the AI.</span></p>
+          </article>
+        </div>
+        <div class="thread">
+          <div class="msg msg-ai">
+            <p class="who-line"><span data-l="es">La IA</span><span data-l="en">The AI</span></p>
+            <p><span data-l="es">Tu sábado puede ser al aire libre.</span><span data-l="en">Your Saturday can be outdoors.</span></p>
+          </div>
+          <div class="msg msg-me">
+            <p class="who-line"><span data-l="es">Tú</span><span data-l="en">You</span></p>
+            <p><span data-l="es">¡Sí! Algo con pelota.</span><span data-l="en">Yes! Something with a ball.</span></p>
+          </div>
+        </div>
+        <p class="eg">
+          <span data-l="es">Ejemplo ilustrativo. Nadie ve los datos del otro.</span>
+          <span data-l="en">Illustrative example. Neither sees the other’s data.</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="privacidad" aria-labelledby="priv-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="priv-title">
+            <span data-l="es">Privacidad, sin letra pequeña</span>
+            <span data-l="en">Privacy, no fine print</span>
+          </h2>
+          <p class="lede">
+            <span data-l="es">Cada padre ve solo lo suyo: sin ubicación, sin fotos y sin expediente.</span>
+            <span data-l="en">Each parent sees only their own: no location, no photos and no record.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="precio" aria-labelledby="precio-title">
+      <div class="wrap price-wrap">
+        <article class="card price">
+          <h2 id="precio-title">
+            <span data-l="es">Precio de lanzamiento</span>
+            <span data-l="en">Launch price</span>
+          </h2>
+          <p class="amount">
+            <span data-l="es">$9/mes o $59/año</span>
+            <span data-l="en">$9/month or $59/year</span>
+          </p>
+          <p>
+            <span data-l="es">Para más momentos felices con tu hijo.</span>
+            <span data-l="en">For more happy moments with your child.</span>
+          </p>
+          <div class="hero-actions" style="justify-content:center">
+            <button type="button" class="soon lg" disabled>
+              <span data-l="es">Muy pronto</span>
+              <span data-l="en">Coming soon</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="preguntas" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="faq-title">
+            <span data-l="es">Preguntas frecuentes</span>
+            <span data-l="en">Frequently asked questions</span>
+          </h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary><span class="q"><span data-l="es">¿Miden si mi hijo me quiere?</span><span data-l="en">Do you measure whether my child loves me?</span></span></summary>
+            <p><span data-l="es">No. Solo contamos lo que haces tú para acompañarlo.</span><span data-l="en">No. We only count what you do to be there for them.</span></p>
+          </details>
+          <details>
+            <summary><span class="q"><span data-l="es">¿Esto es más pantalla para mi hijo?</span><span data-l="en">Does this mean more screen time for my child?</span></span></summary>
+            <p><span data-l="es">No. La app es para ti: unos segundos y sueltas el teléfono.</span><span data-l="en">No. The app is for you: a few seconds, then you put the phone down.</span></p>
+          </details>
+          <details>
+            <summary><span class="q"><span data-l="es">¿El otro progenitor ve mis datos?</span><span data-l="en">Does the other parent see my data?</span></span></summary>
+            <p><span data-l="es">No. Cada uno habla solo con la IA y ve solo lo suyo.</span><span data-l="en">No. Each of you talks only to the AI and sees only your own.</span></p>
+          </details>
+          <details>
+            <summary><span class="q"><span data-l="es">¿Puedo usarla yo solo?</span><span data-l="en">Can I use it on my own?</span></span></summary>
+            <p><span data-l="es">Sí. El modo individual no depende de nadie.</span><span data-l="en">Yes. Solo mode depends on no one.</span></p>
+          </details>
+          <details>
+            <summary><span class="q"><span data-l="es">¿Qué pasa con la racha si no me toca?</span><span data-l="en">What happens to my streak if it’s not my day?</span></span></summary>
+            <p><span data-l="es">Descansa en lugar de romperse.</span><span data-l="en">It rests instead of breaking.</span></p>
+          </details>
+          <details>
+            <summary><span class="q"><span data-l="es">¿Cuánto cuesta?</span><span data-l="en">How much does it cost?</span></span></summary>
+            <p><span data-l="es">$9 al mes o $59 al año.</span><span data-l="en">$9 a month or $59 a year.</span></p>
+          </details>
+          <details>
+            <summary><span class="q"><span data-l="es">¿Es terapia o asesoría legal?</span><span data-l="en">Is it therapy or legal advice?</span></span></summary>
+            <p><span data-l="es">No. No sustituye a un terapeuta, pediatra, mediador ni abogado.</span><span data-l="en">No. It doesn’t replace a therapist, pediatrician, mediator or lawyer.</span></p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="aviso" aria-labelledby="aviso-title">
+      <div class="wrap">
+        <div class="notice">
+          <h2 id="aviso-title">
+            <span data-l="es">Aviso importante</span>
+            <span data-l="en">Important notice</span>
+          </h2>
+          <p>
+            <span data-l="es">Días Contigo es una herramienta de organización para padres: no es terapia ni asesoría legal, no puntúa al niño, no compara padres y no rastrea ubicación.</span>
+            <span data-l="en">Días Contigo is an organizing tool for parents: it is not therapy or legal advice, it doesn’t score your child, compare parents or track location.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="foot">
+      <div class="foot-brand">
+        <svg class="mascot" viewBox="0 0 320 360" aria-hidden="true"><use href="#pup-canela"/></svg>
+        <span>Días Contigo</span>
+      </div>
+      <p>
+        <span data-l="es">Borrador local, no publicado. El perrito es un personaje original.</span>
+        <span data-l="en">Unpublished local draft. The puppy is an original character.</span>
+      </p>
+      <p>
+        <span data-l="es">Sin rastreadores, sin publicación y sin gasto.</span>
+        <span data-l="en">No trackers, no publication and no spend.</span>
+      </p>
+    </div>
+  </footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
