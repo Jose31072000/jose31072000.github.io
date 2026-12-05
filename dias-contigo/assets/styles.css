@@ -1926,7 +1926,7 @@ details p {
   }
 
   .hero-pup .pup-tail {
-    transform-origin: 88% 28%;
+    transform-origin: 92% 88%;
     animation: pup-wag 0.55s ease-in-out infinite;
   }
 
