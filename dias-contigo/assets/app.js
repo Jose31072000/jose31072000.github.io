@@ -21,6 +21,7 @@
       localStorage.setItem(KEY, next);
     } catch (err) {}
     renderPlan();
+    paintBreed((ob && ob.getAttribute("data-breed")) || "miel");
   }
 
   var langButtons = document.querySelectorAll("[data-lang-btn]");
@@ -104,15 +105,46 @@
   }
 
   var ob = document.querySelector("[data-ob]");
+  var PUPS = {
+    miel: {
+      src: "assets/mascotas/golden.svg",
+      es: "Miel, perrito golden claro, sentado y sonriendo.",
+      en: "Miel, a light golden puppy, sitting and smiling."
+    },
+    coco: {
+      src: "assets/mascotas/beagle.svg",
+      es: "Coco, perrito beagle tricolor, guiñando un ojo.",
+      en: "Coco, a tricolor beagle puppy, winking."
+    },
+    canela: {
+      src: "assets/mascotas/caniche.svg",
+      es: "Canela, perrito caniche de rizos albaricoque, tranquilo.",
+      en: "Canela, an apricot curly poodle puppy, calm and sweet."
+    },
+    durazno: {
+      src: "assets/mascotas/salchicha.svg",
+      es: "Durazno, perrito salchicha chocolate, de pie y celebrando.",
+      en: "Durazno, a reddish chocolate dachshund puppy, standing and celebrating."
+    }
+  };
+
+  function paintBreed(name) {
+    var info = PUPS[name] || PUPS.miel;
+    var nodes = document.querySelectorAll("[data-pup-swap]");
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].src = info.src;
+      nodes[i].alt = info[current()];
+    }
+  }
 
   function setBreed(name) {
-    if (!ob) return;
-    ob.setAttribute("data-breed", name);
+    if (ob) ob.setAttribute("data-breed", name);
     var buttons = document.querySelectorAll("[data-breed-btn]");
     for (var i = 0; i < buttons.length; i++) {
       var on = buttons[i].getAttribute("data-breed-btn") === name;
       buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
+    paintBreed(name);
   }
 
   function setAge(size) {
