@@ -116,35 +116,39 @@
 
   var ob = document.querySelector("[data-ob]");
   var PUPS = {
-    miel: {
-      src: "assets/mascotas/golden.svg",
-      es: "Miel, perrito golden claro, sentado y sonriendo.",
-      en: "Miel, a light golden puppy, sitting and smiling."
-    },
-    coco: {
-      src: "assets/mascotas/beagle.svg",
-      es: "Coco, perrito beagle tricolor, guiñando un ojo.",
-      en: "Coco, a tricolor beagle puppy, winking."
-    },
-    canela: {
-      src: "assets/mascotas/caniche.svg",
-      es: "Canela, perrito caniche de rizos albaricoque, tranquilo.",
-      en: "Canela, an apricot curly poodle puppy, calm and sweet."
-    },
-    durazno: {
-      src: "assets/mascotas/salchicha.svg",
-      es: "Durazno, perrito salchicha chocolate, de pie y celebrando.",
-      en: "Durazno, a reddish chocolate dachshund puppy, standing and celebrating."
-    }
+    miel: { src: "assets/mascotas/golden.svg", look: "Miel, golden retriever puppy, smiling" },
+    coco: { src: "assets/mascotas/beagle.svg", look: "Coco, tricolor beagle puppy, winking" },
+    canela: { src: "assets/mascotas/caniche.svg", look: "Canela, apricot poodle puppy, calm" },
+    durazno: { src: "assets/mascotas/salchicha.svg", look: "Durazno, chocolate dachshund puppy, celebrating" }
   };
+  var SLOTS = {
+    hero: { es: "en la portada", en: "on the cover" },
+    preview: { es: "en la vista previa, según la edad", en: "in the age preview" },
+    a1: { es: "de 0 a 1 años, el más pequeño", en: "ages 0 to 1, the smallest in this range" },
+    a2: { es: "de 2 a 3 años", en: "ages 2 to 3" },
+    a3: { es: "de 4 a 5 años", en: "ages 4 to 5" },
+    a4: { es: "de 6 a 7 años, el más grande de este rango", en: "ages 6 to 7, the largest in this range" }
+  };
+
+  function paintAlts() {
+    var lang = current();
+    var fixed = document.querySelectorAll("[data-alt-es]");
+    for (var i = 0; i < fixed.length; i++) {
+      fixed[i].alt = fixed[i].getAttribute(lang === "en" ? "data-alt-en" : "data-alt-es") || "";
+    }
+  }
 
   function paintBreed(name) {
     var info = PUPS[name] || PUPS.miel;
+    var lang = current();
     var nodes = document.querySelectorAll("[data-pup-swap]");
     for (var i = 0; i < nodes.length; i++) {
+      var slot = nodes[i].getAttribute("data-slot") || "hero";
+      var phrase = (SLOTS[slot] || SLOTS.hero)[lang];
       nodes[i].src = info.src;
-      nodes[i].alt = info[current()];
+      nodes[i].alt = info.look + ", " + phrase + ".";
     }
+    paintAlts();
   }
 
   function setBreed(name) {

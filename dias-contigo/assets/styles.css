@@ -1816,13 +1816,14 @@ details p {
   height: 20px;
 }
 
-.grow-row .g4 > .pup-slot > .charm {
-  left: 0;
-  right: auto;
-  bottom: 28px;
-  z-index: 0;
-  width: 24px;
-  height: 28px;
+.scope {
+  font-size: 17px;
+  line-height: 1.45;
+  margin-top: 12px;
+}
+
+#niveles .section-head h2 {
+  font-size: clamp(1.2rem, 2.2vw, 1.65rem);
 }
 
 .ob-photo {
@@ -2096,7 +2097,6 @@ a {
   overflow-wrap: anywhere;
 }
 
-.scope,
 .soon-note,
 .here,
 .eg,
@@ -2184,7 +2184,7 @@ summary {
 
   .hero-stack .lede,
   .scope {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.4;
     margin-top: 8px;
   }
