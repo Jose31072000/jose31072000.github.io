@@ -5,7 +5,7 @@ const BRAND_NAME = "ReelPage";
 
 const BOOST_GOAL = 10;
 const SCENE_MS = 5200;
-const STORAGE_KEY = "reelpage-demo-v1";
+const STORAGE_KEY = "reelpage-demo-v2";
 const RULE_TEXT = "Only purchased credits can be donated (never free weekly credits). Credits are used exclusively to produce episodes and cannot be redeemed for cash.";
 const GENRES = ["Romance", "Thriller", "Sci-Fi", "Mystery", "Fantasy"];
 const VOICES = ["Warm", "Low", "Bright", "Hushed", "Steady"];
@@ -21,6 +21,8 @@ const PALETTES = {
   orbit: { bg0: "#050814", bg1: "#14306f", accent: "#39e1ff", accent2: "#ff4ad8", light: "#e7fbff", deep: "#02030a" },
   velvet: { bg0: "#14080c", bg1: "#5c1826", accent: "#ff4d5e", accent2: "#f0c36a", light: "#ffe4ea", deep: "#070306" },
   orchard: { bg0: "#101426", bg1: "#334270", accent: "#d5e2ff", accent2: "#9fd8ff", light: "#f4f7ff", deep: "#070814" },
+  harbor: { bg0: "#2a160e", bg1: "#d4895a", accent: "#ffd27a", accent2: "#fff6ea", light: "#fff1d6", deep: "#140c08" },
+  market: { bg0: "#14160f", bg1: "#5c4a28", accent: "#ffb703", accent2: "#d6ecff", light: "#fff3cc", deep: "#07080a" },
 };
 
 const MOTIF_BY_GENRE = { Romance: "ballroom", Thriller: "stair", "Sci-Fi": "orbit", Mystery: "club", Fantasy: "orchard" };
@@ -50,6 +52,23 @@ const DEFAULT_CHARACTERS = [
 function sc(kind, variant, a, b) {
   return { kind, variant, duration: SCENE_MS, lines: [{ at: 0, text: a }, { at: 2500, text: b }] };
 }
+
+function filmed(variant, a, b) {
+  return sc("filmed", variant, a, b);
+}
+
+const AUTHORS = {
+  nora: { id: "nora", name: "Nora Ellis", handle: "@noraellis", hue: 330, followers: 9020, subscribers: 640, bio: "Writes romance serials with an AI studio and a very patient piano.", viewsRaw: 120400, viewsVerified: 96400, adGross: 128.4 },
+  kenji: { id: "kenji", name: "Kenji Sato", handle: "@kenjisato", hue: 200, followers: 7740, subscribers: 410, bio: "Night-shift thrillers and orbital stories, cut with an AI climax.", viewsRaw: 88000, viewsVerified: 70110, adGross: 96.2 },
+  mira: { id: "mira", name: "Mira Cole", handle: "@miracole", hue: 24, followers: 6420, subscribers: 318, bio: "Indie romance, shot on a ferry and finished in a kitchen.", viewsRaw: 54020, viewsVerified: 43100, adGross: 61.5 },
+  jonah: { id: "jonah", name: "Jonah Park", handle: "@jonahpark", hue: 210, followers: 5104, subscribers: 190, bio: "Urban thrillers filmed after the last train, with a real camera.", viewsRaw: 47200, viewsVerified: 38940, adGross: 54.8 },
+  you: { id: "you", name: "Jordan Hale", handle: "@jordanhale", hue: 48, followers: 1284, subscribers: 86, bio: "Your demo creator profile on ReelPage.", viewsRaw: 24110, viewsVerified: 18420, adGross: 42.6 },
+};
+
+const SAMPLE_CLIPS = {
+  lantern: { id: "lantern", title: "Lantern Test Reel", genre: "Romance", episodeTitle: "The Late Ferry", episodeNumber: 1, duration: 42, blurb: "A 42-second sample of a handheld ferry crossing." },
+  alley: { id: "alley", title: "Alley Rehearsal", genre: "Thriller", episodeTitle: "Platform 4", episodeNumber: 1, duration: 71, blurb: "A 71-second sample of a wet platform at night." },
+};
 
 const CATALOG = [
   {
@@ -268,7 +287,122 @@ const CATALOG = [
       },
     ],
   },
+  {
+    id: "paper-lanterns",
+    title: "Paper Lanterns",
+    genre: "Romance",
+    origin: "filmed",
+    authorId: "mira",
+    motif: "harbor",
+    palette: "harbor",
+    logline: "An indie romance shot on the last ferry, about two people who keep missing the ramp.",
+    likeCount: 8640,
+    boostStart: 3,
+    seedSupporters: [
+      { name: "Elena", amount: 2, when: "4h" },
+      { name: "Jules", amount: 1, when: "1d" },
+    ],
+    seedComments: [
+      { author: "Elena", text: "This looks filmed, not rendered. The ferry horn got me.", when: "3h" },
+      { author: "Samira", text: "Indie romance with real salt on the lens. Yes.", when: "6h" },
+      { author: "Chris P.", text: "I would follow Mira for the next crossing.", when: "8h" },
+    ],
+    episodes: [
+      {
+        number: 1, title: "The Late Ferry", format: "filmed", locked: false,
+        scenes: [
+          filmed(0, "The ramp is already up. She runs anyway.", "He holds the paper lantern so the wind can see it."),
+          filmed(1, "Tickets are for people who planned to arrive.", "They share the railing and the last of the light."),
+          filmed(2, "If the boat turns back, she says, I will call it fate.", "He says the captain does not believe in fate."),
+        ],
+      },
+      {
+        number: 2, title: "Salt on the Railing", format: "filmed", locked: false,
+        scenes: [
+          filmed(1, "Morning is a wide shot neither of them asked for.", "She films the wake on a phone with a cracked lens."),
+          filmed(0, "He tells the truth in a voice the engine covers.", "She hears it anyway."),
+          filmed(2, "They miss the dock on purpose, just once.", "The lantern goes out. The shot holds."),
+        ],
+      },
+      {
+        number: 3, title: "A Seat by the Window", format: "filmed", locked: false,
+        scenes: [
+          filmed(2, "The cafe keeps the window seat for people from the ferry.", "She orders for two and does not explain."),
+          filmed(0, "He arrives with salt dried on his cuff.", "The camera stays on their hands, not their faces."),
+          filmed(1, "Stay through Thursday, she says. I am shooting the morning boat.", "He nods like a man who already bought the ticket."),
+        ],
+      },
+      {
+        number: 4, title: "The Morning Boat", format: "filmed", locked: true,
+        scenes: [
+          filmed(0, "Dawn is a practical light, not a generated one.", "They board with the commuters and do not look away."),
+          filmed(2, "She lowers the camera. He does not perform.", "The ferry leaves the dock in one unbroken take."),
+        ],
+      },
+    ],
+  },
+  {
+    id: "after-hours",
+    title: "After Hours",
+    genre: "Thriller",
+    origin: "filmed",
+    authorId: "jonah",
+    motif: "market",
+    palette: "market",
+    logline: "An urban thriller filmed after midnight, when the platform cameras are the only witnesses.",
+    likeCount: 10112,
+    boostStart: 6,
+    seedSupporters: [
+      { name: "Noor", amount: 3, when: "2h" },
+      { name: "Evan", amount: 2, when: "5h" },
+      { name: "Samira", amount: 1, when: "9h" },
+    ],
+    seedComments: [
+      { author: "Noor", text: "Real sodium light. Real wet concrete. I trusted it immediately.", when: "1h" },
+      { author: "Evan", text: "The ticket shot is nasty in the best way.", when: "4h" },
+      { author: "Amina", text: "Urban thriller without a render pass. More of this.", when: "7h" },
+    ],
+    episodes: [
+      {
+        number: 1, title: "Platform 4", format: "filmed", locked: false,
+        scenes: [
+          filmed(0, "The last train is gone. The camera is still rolling.", "A wet ticket sticks to his shoe."),
+          filmed(1, "She watches from the opposite platform, hood up.", "Neither of them waves. That is the plan."),
+          filmed(2, "A guard asks for a name. He gives yesterday's.", "The lens flares on the sodium lamp and holds."),
+        ],
+      },
+      {
+        number: 2, title: "The Wet Ticket", format: "filmed", locked: false,
+        scenes: [
+          filmed(1, "The ticket is for a station that closed in March.", "She photographs it with the flash off."),
+          filmed(2, "They walk the service tunnel single file.", "His footsteps are the only foley the scene needs."),
+          filmed(0, "If we are followed, she says, we were never together.", "The red light of the exit sign counts them out."),
+        ],
+      },
+      {
+        number: 3, title: "Door 12", format: "filmed", locked: false,
+        scenes: [
+          filmed(2, "Door 12 opens onto rain and a loading dock.", "A van idles with the plates taped."),
+          filmed(0, "He almost gets in. She almost lets him.", "The shot is handheld because the operator is running."),
+          filmed(1, "Leave the ticket, she says. It is the only honest thing here.", "He drops it in a puddle. The camera does not cut."),
+        ],
+      },
+      {
+        number: 4, title: "Last Train", format: "filmed", locked: true,
+        scenes: [
+          filmed(0, "They catch a train that should not be running.", "The car is empty, and the reflections are not."),
+          filmed(1, "She sits across from him like a stranger.", "The doors close on a story that was filmed, not imagined."),
+        ],
+      },
+    ],
+  },
 ];
+
+const AI_AUTHORS = { "midnight-heir": "nora", "last-floor": "kenji", "neon-orbit": "kenji", "velvet-alibi": "nora" };
+CATALOG.forEach((drama) => {
+  if (!drama.origin) drama.origin = "ai";
+  if (!drama.authorId) drama.authorId = AI_AUTHORS[drama.id] || "nora";
+});
 
 const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
 const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
@@ -305,6 +439,7 @@ const player = {
 
 function freshDraft() {
   return {
+    path: null,
     step: 1,
     title: "",
     genre: "Romance",
@@ -322,6 +457,12 @@ function freshDraft() {
     castRole: "",
     castVoice: "Warm",
     castError: "",
+    clipId: "",
+    fileName: "",
+    fileError: "",
+    duration: 0,
+    episodeTitle: "",
+    episodeNumber: "1",
   };
 }
 
@@ -340,8 +481,13 @@ function seedState() {
     likeCounts[drama.id] = drama.likeCount;
   });
   return {
-    version: 1,
-    plan: "free",
+    version: 2,
+    appMode: "viewer",
+    viewerPlan: "free",
+    creatorPlan: "free",
+    feedFilter: "all",
+    following: {},
+    subscribed: {},
     weeklyUsed: 0,
     purchasedCredits: 0,
     comments,
@@ -360,8 +506,13 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const data = JSON.parse(raw);
-    if (!data || data.version !== 1 || !data.boosts || !data.comments) return null;
-    if (data.plan !== "premium") data.plan = "free";
+    if (!data || data.version !== 2 || !data.boosts || !data.comments) return null;
+    if (data.appMode !== "creator") data.appMode = "viewer";
+    if (data.viewerPlan !== "plus") data.viewerPlan = "free";
+    if (data.creatorPlan !== "pro") data.creatorPlan = "free";
+    if (!["all", "filmed", "ai"].includes(data.feedFilter)) data.feedFilter = "all";
+    data.following = data.following || {};
+    data.subscribed = data.subscribed || {};
     data.weeklyUsed = Math.max(0, Number(data.weeklyUsed) || 0);
     data.purchasedCredits = Math.max(0, Number(data.purchasedCredits) || 0);
     data.userDramas = Array.isArray(data.userDramas) ? data.userDramas : [];
@@ -380,7 +531,7 @@ function loadState() {
 
 function save() {
   try {
-    state.version = 1;
+    state.version = 2;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (error) {
     /* Private mode can block storage. The session still runs. */
@@ -420,8 +571,68 @@ function hueFrom(name) {
   return hue;
 }
 
+function creatorPro() {
+  return state.creatorPlan === "pro";
+}
+
+function viewerPlus() {
+  return state.viewerPlan === "plus";
+}
+
+function adsOn() {
+  if (state.appMode === "viewer") return !viewerPlus();
+  return !creatorPro();
+}
+
 function weeklyAllowance() {
-  return state.plan === "premium" ? 3 : 1;
+  return creatorPro() ? 3 : 1;
+}
+
+function authorOf(drama) {
+  return AUTHORS[drama.authorId] || AUTHORS.you;
+}
+
+function followerCount(authorId) {
+  const author = AUTHORS[authorId];
+  if (!author) return 0;
+  return author.followers + (state.following[authorId] ? 1 : 0);
+}
+
+function subscriberCount(authorId) {
+  const author = AUTHORS[authorId];
+  if (!author) return 0;
+  return author.subscribers + (state.subscribed[authorId] ? 1 : 0);
+}
+
+function money(value) {
+  return `$${Number(value).toFixed(2)}`;
+}
+
+function earningsFor(authorId) {
+  const author = AUTHORS[authorId] || AUTHORS.you;
+  const subs = subscriberCount(author.id);
+  const grossAds = author.adGross;
+  const adFee = grossAds * 0.029;
+  const adNet = grossAds - adFee;
+  const adKeep = adNet * 0.9;
+  const subGross = subs * 2.99;
+  const subFee = subGross * 0.029 + subs * 0.3;
+  const subNet = subGross - subFee;
+  const subKeep = subNet * 0.9;
+  return {
+    author,
+    subs,
+    followers: followerCount(author.id),
+    grossAds,
+    adFee,
+    adNet,
+    adKeep,
+    subGross,
+    subFee,
+    subNet,
+    subKeep,
+    total: adKeep + subKeep,
+  };
 }
 
 function weeklyRemaining() {
@@ -430,6 +641,16 @@ function weeklyRemaining() {
 
 function getAllDramas() {
   return [...state.userDramas, ...CATALOG];
+}
+
+function passesFilter(drama) {
+  if (state.feedFilter === "filmed") return drama.origin === "filmed";
+  if (state.feedFilter === "ai") return drama.origin !== "filmed";
+  return true;
+}
+
+function getVisibleDramas() {
+  return getAllDramas().filter(passesFilter);
 }
 
 function getDrama(id) {
@@ -476,9 +697,14 @@ function gradeFor(paletteName) {
 }
 
 function formatName(format) {
+  if (format === "filmed") return "Original · Filmed";
   if (format === "full") return "Full AI Video";
   if (format === "hybrid") return "Hybrid + AI Video climax";
   return "Illustrated + Voice";
+}
+
+function originLabel(drama) {
+  return drama.origin === "filmed" ? "Original · Filmed" : "AI-Generated Drama";
 }
 
 function shownEpisode(drama) {
@@ -653,6 +879,41 @@ function orchard(variant, pal, id) {
   `;
 }
 
+function harbor(variant, pal, id) {
+  const sun = [250, 70, 180][variant % 3];
+  return `
+    <circle cx="${sun}" cy="150" r="54" fill="${pal.light}" opacity="0.95"/>
+    <circle cx="${sun}" cy="150" r="90" fill="${pal.accent}" opacity="0.28"/>
+    <path d="M0 430 C80 400 140 470 220 430 C280 400 320 450 360 420 V640 H0 Z" fill="#1a4c6e" opacity="0.85"/>
+    <path d="M0 470 C90 450 160 500 240 468 C300 446 330 480 360 460 V640 H0 Z" fill="#12384f"/>
+    <rect x="40" y="360" width="8" height="150" fill="#2b2118"/>
+    <rect x="300" y="340" width="8" height="170" fill="#2b2118"/>
+    <path d="M48 360 H292" stroke="${pal.accent2}" stroke-width="3"/>
+    <circle cx="70" cy="330" r="10" fill="${pal.accent}"/>
+    <circle cx="96" cy="322" r="8" fill="${pal.light}"/>
+    <circle cx="118" cy="334" r="7" fill="${pal.accent}"/>
+    ${bokeh(id, pal, [[40, 200, 16], [300, 240, 12]])}
+    ${figure(150, 390, "#2a160e", pal.accent, "gown")}
+    ${figure(196, 400, "#1a100c", pal.light, "coat")}
+  `;
+}
+
+function market(variant, pal, id) {
+  const shift = [0, 16, -12][variant % 3];
+  let rain = "";
+  for (let i = 0; i < 18; i += 1) rain += `<line x1="${(i * 22 + shift + 8) % 360}" y1="${40 + (i % 5) * 30}" x2="${(i * 22 + shift) % 360}" y2="${78 + (i % 5) * 30}" stroke="${pal.accent2}" stroke-opacity="0.45" stroke-width="1"/>`;
+  return `
+    <polygon points="0,180 120,80 150,640 0,640" fill="#1b1a16"/>
+    <polygon points="360,160 230,70 210,640 360,640" fill="#12110e"/>
+    <rect x="${150 + shift}" y="120" width="70" height="18" fill="${pal.accent}"/>
+    <rect x="${168 + shift}" y="146" width="36" height="8" fill="${pal.light}" opacity="0.8"/>
+    <polygon points="40,640 180,360 320,640" fill="#0c0d10" opacity="0.55"/>
+    ${rain}
+    ${bokeh(id, pal, [[80, 500, 18], [280, 180, 14]])}
+    ${figure(176 + shift, 400, "#0e0f12", pal.accent, "coat")}
+  `;
+}
+
 function motifMarkup(motif, variant, pal, id, kind) {
   const body = {
     ballroom: ballroom(variant, pal, id),
@@ -660,6 +921,8 @@ function motifMarkup(motif, variant, pal, id, kind) {
     orbit: orbit(variant, pal, id),
     club: club(variant, pal, id),
     orchard: orchard(variant, pal, id),
+    harbor: harbor(variant, pal, id),
+    market: market(variant, pal, id),
   }[motif] || ballroom(variant, pal, id);
   return body + (kind === "climax" ? flare(pal) : "");
 }
@@ -694,13 +957,19 @@ function mountScene(stage, drama, scene, index) {
   const id = `${drama.id}-s${index}`.replace(/[^a-zA-Z0-9_-]/g, "");
   const pal = PALETTES[drama.palette] || PALETTES.heir;
   stage.classList.toggle("climax", scene.kind === "climax");
-  stage.classList.toggle("illustrated", scene.kind !== "climax");
+  stage.classList.toggle("illustrated", scene.kind === "illustrated");
+  stage.classList.toggle("filmed", scene.kind === "filmed");
   stage.innerHTML = `<div class="art-frame kb-${index % 4}">${svgWrap(id, pal, motifMarkup(drama.motif, scene.variant || 0, pal, id, scene.kind))}</div>`;
 }
 
 function setBadge(badge, kind) {
   if (!badge || badge.dataset.kind === kind) return;
   badge.dataset.kind = kind;
+  if (kind === "filmed") {
+    badge.className = "format-badge is-filmed";
+    badge.textContent = "Filmed scene";
+    return;
+  }
   const climax = kind === "climax";
   badge.className = `format-badge ${climax ? "is-climax" : "is-illustrated"}`;
   badge.innerHTML = climax
@@ -712,6 +981,18 @@ function shellHTML() {
   return `<div class="app-shell">
     <h1 class="sr-only">${esc(BRAND_NAME)}</h1>
     <section class="screen screen-watch active" data-screen="watch" aria-label="Watch">
+      <header class="watch-head">
+        <div class="mode-toggle" role="group" aria-label="App mode">
+          <button type="button" data-action="set-mode" data-mode="viewer" aria-pressed="true">Viewer Mode</button>
+          <button type="button" data-action="set-mode" data-mode="creator" aria-pressed="false">Creator Mode</button>
+        </div>
+        <div class="filters" role="group" aria-label="Format filter">
+          <button type="button" data-action="set-filter" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-action="set-filter" data-filter="filmed" aria-pressed="false">Original · Filmed</button>
+          <button type="button" data-action="set-filter" data-filter="ai" aria-pressed="false">AI-Generated Drama</button>
+        </div>
+        <p class="early-note" data-early-note></p>
+      </header>
       <div class="feed" data-feed></div>
     </section>
     <section class="screen screen-create" data-screen="create" aria-label="Create"></section>
@@ -733,11 +1014,6 @@ function cardHTML(drama, index, total) {
     <div class="grade"></div>
     <div class="hold-icon" data-hold>${ICON_PLAY}</div>
     <div class="card-chrome">
-      <div class="top-cluster">
-        <div class="brand-mark" data-brand></div>
-        <span class="ai-pill">AI-Generated Drama</span>
-        <span class="ad-pill" data-ad ${state.plan === "free" ? "" : "hidden"}>Simulated ad</span>
-      </div>
       <div class="mid-row">
         <div class="drama-nav">
           <button type="button" class="nav-btn" data-action="prev-drama" aria-label="Previous drama" title="Previous drama">${ICON_UP}<span>Prev</span></button>
@@ -752,8 +1028,15 @@ function cardHTML(drama, index, total) {
       </div>
       <div class="meta">
         <div class="badge-row">
+          <span class="origin-pill" data-origin-pill>AI-Generated Drama</span>
+          <span class="ad-pill" data-ad ${adsOn() ? "" : "hidden"}>Simulated ad</span>
           <span class="genre-pill" data-genre></span>
           <span class="format-badge is-illustrated" data-format data-kind=""></span>
+        </div>
+        <div class="author-row">
+          <button type="button" class="author-link" data-action="author" data-author="${esc(drama.authorId)}">${portraitSVG(`${drama.id}-au`, authorOf(drama).hue)}<span data-author-name></span></button>
+          <button type="button" class="follow-btn" data-action="follow" data-author="${esc(drama.authorId)}">Follow</button>
+          <button type="button" class="sub-btn" data-action="subscribe" data-author="${esc(drama.authorId)}">Subscribe<br>($2.99/mo)</button>
         </div>
         <h2 class="drama-title" data-title></h2>
         <div class="ep-row"><p data-ep-label></p><span data-time>0:00</span></div>
@@ -776,9 +1059,30 @@ function getCard(id) {
 function updateCardMeta(card, drama) {
   if (!card || !drama) return;
   const episode = shownEpisode(drama);
+  const author = authorOf(drama);
   card.querySelector("[data-title]").textContent = drama.title;
   card.querySelector("[data-genre]").textContent = drama.genre;
-  card.querySelector("[data-ep-label]").textContent = `Episode ${episode.number} · ${episode.title}`;
+  const early = episode.number >= 3 && state.appMode === "viewer" && viewerPlus() ? " · Early access" : "";
+  card.querySelector("[data-ep-label]").textContent = `Episode ${episode.number} · ${episode.title}${early}`;
+  const origin = card.querySelector("[data-origin-pill]");
+  if (origin) {
+    origin.textContent = originLabel(drama);
+    origin.className = drama.origin === "filmed" ? "origin-pill is-filmed" : "origin-pill is-ai";
+  }
+  const nameEl = card.querySelector("[data-author-name]");
+  if (nameEl) nameEl.textContent = `${author.name} ${author.handle}`;
+  const followBtn = card.querySelector("[data-action=follow]");
+  if (followBtn) {
+    const on = Boolean(state.following[drama.authorId]);
+    followBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    followBtn.textContent = on ? "Following" : "Follow";
+  }
+  const subBtn = card.querySelector("[data-action=subscribe]");
+  if (subBtn) {
+    const on = Boolean(state.subscribed[drama.authorId]);
+    subBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    subBtn.innerHTML = on ? "Subscribed" : "Subscribe<br>($2.99/mo)";
+  }
   const likes = state.likeCounts[drama.id] || 0;
   const likeBtn = card.querySelector("[data-action=like]");
   likeBtn.setAttribute("aria-pressed", state.likes[drama.id] ? "true" : "false");
@@ -799,8 +1103,32 @@ function updateCardMeta(card, drama) {
   }
   boostBtn.dataset.id = drama.id;
   const ad = card.querySelector("[data-ad]");
-  if (ad) ad.hidden = state.plan !== "free";
-  card.setAttribute("aria-label", `${drama.title}, ${drama.genre}, Episode ${episode.number}, ${episode.title}. AI-generated drama.`);
+  if (ad) ad.hidden = !adsOn();
+  card.setAttribute("aria-label", `${drama.title}, ${drama.genre}, Episode ${episode.number}, ${episode.title}. ${originLabel(drama)}.`);
+}
+
+function syncChrome() {
+  document.querySelectorAll("[data-action=set-mode]").forEach((button) => {
+    button.setAttribute("aria-pressed", button.dataset.mode === state.appMode ? "true" : "false");
+  });
+  document.querySelectorAll("[data-action=set-filter]").forEach((button) => {
+    button.setAttribute("aria-pressed", button.dataset.filter === state.feedFilter ? "true" : "false");
+  });
+  const note = document.querySelector("[data-early-note]");
+  if (note) {
+    if (state.appMode !== "viewer") note.textContent = "Creator Mode · quotas, uploads, and earnings are on Plans.";
+    else if (viewerPlus()) note.textContent = "Viewer Plus · Ad-free and Early access are on.";
+    else note.textContent = "Free viewing includes simulated ads. Early access arrives with Viewer Plus.";
+  }
+}
+
+function placeRails() {
+  const head = document.querySelector(".watch-head");
+  if (!head) return;
+  const top = head.offsetHeight + 14;
+  document.querySelectorAll(".mid-row").forEach((row) => {
+    row.style.top = `${top}px`;
+  });
 }
 
 function sizeCards() {
@@ -811,6 +1139,7 @@ function sizeCards() {
   feed.querySelectorAll(".card").forEach((card) => {
     card.style.height = `${height}px`;
   });
+  placeRails();
 }
 
 function observeFeed() {
@@ -830,7 +1159,7 @@ function observeFeed() {
 }
 
 function renderFeed() {
-  const dramas = getAllDramas();
+  const dramas = getVisibleDramas();
   const feed = document.querySelector("[data-feed]");
   feed.innerHTML = dramas.map((drama, index) => cardHTML(drama, index, dramas.length)).join("");
   applyBrand(feed);
@@ -846,10 +1175,18 @@ function renderFeed() {
   });
   sizeCards();
   observeFeed();
+  if (player.dramaId && getCard(player.dramaId)) {
+    document.querySelectorAll(".card").forEach((card) => {
+      card.classList.toggle("is-active", card.dataset.drama === player.dramaId);
+    });
+    const drama = getDrama(player.dramaId);
+    updateCardMeta(getCard(player.dramaId), drama);
+    syncNav();
+  }
 }
 
 function syncNav() {
-  const dramas = getAllDramas();
+  const dramas = getVisibleDramas();
   const index = dramas.findIndex((drama) => drama.id === player.dramaId);
   document.querySelectorAll("[data-action=prev-drama]").forEach((btn) => {
     btn.disabled = index <= 0;
@@ -1014,7 +1351,7 @@ function scrollToDrama(id) {
 
 function stepDrama(direction) {
   if (currentTab !== "watch" || modalOpen() || player.mode !== "feed") return;
-  const dramas = getAllDramas();
+  const dramas = getVisibleDramas();
   const index = Math.max(0, dramas.findIndex((drama) => drama.id === player.dramaId));
   const next = Math.min(dramas.length - 1, Math.max(0, index + direction));
   if (next !== index) scrollToDrama(dramas[next].id);
@@ -1041,6 +1378,7 @@ function showTab(tab) {
     resetArmed = false;
     renderPlans();
   }
+  syncChrome();
   if (tab === "watch") {
     const wasPreview = player.mode === "preview";
     player.mode = "feed";
@@ -1106,9 +1444,11 @@ function openBoost(id) {
       </div>
       <button type="button" class="icon-btn" data-action="close-modal" data-autofocus aria-label="Close">×</button>
     </div>
-    <p class="goal-line">${boost.current} / ${BOOST_GOAL} credits to unlock Episode ${number} in AI Video today</p>
+    <p class="goal-line">${drama.origin === "filmed"
+      ? `${boost.current} / ${BOOST_GOAL} credits to unlock Episode ${number} today`
+      : `${boost.current} / ${BOOST_GOAL} credits to unlock Episode ${number} in AI Video today`}</p>
     <div class="bar" aria-hidden="true"><div style="width:${pct}%"></div></div>
-    ${unlocked ? `<div class="unlock-banner" data-testid="unlocked">Episode ${number} Unlocked in AI Video!</div>` : ""}
+    ${unlocked ? `<div class="unlock-banner" data-testid="unlocked">${drama.origin === "filmed" ? `Episode ${number} Unlocked!` : `Episode ${number} Unlocked in AI Video!`}</div>` : ""}
     <div class="balances">
       <div class="balance-card"><span>Purchased Credits</span><strong data-testid="purchased">${state.purchasedCredits}</strong></div>
       <div class="balance-card"><span>Weekly Free Credits</span><strong data-testid="weekly">${weeklyRemaining()}</strong><em>Not donatable</em></div>
@@ -1151,8 +1491,9 @@ function donate(id, amount) {
   save();
   updateCardMeta(getCard(id), drama);
   openBoost(id);
+  const filmedDrama = drama.origin === "filmed";
   toast(state.unlocked[id]
-    ? `Episode ${number} Unlocked in AI Video!`
+    ? (filmedDrama ? `Episode ${number} Unlocked!` : `Episode ${number} Unlocked in AI Video!`)
     : `Donated ${spent} purchased credit${spent === 1 ? "" : "s"}.`);
 }
 
@@ -1289,22 +1630,22 @@ function gotoPacks() {
 }
 
 function formatAvailability(format) {
-  if (format === "hybrid" && state.plan !== "premium") {
-    return { ok: false, reason: "Hybrid + AI Video climax is included in Premium ($14.99/mo)." };
+  if (format === "hybrid" && !creatorPro()) {
+    return { ok: false, reason: "Hybrid + AI Video climax is included in Creator Pro ($14.99/mo)." };
   }
   if (format === "full") {
     if (state.purchasedCredits < 2) return { ok: false, reason: "Full AI Video needs 2 purchased credits." };
     return { ok: true, reason: "Uses 2 purchased credits." };
   }
   if (weeklyRemaining() >= 1) {
-    return { ok: true, reason: format === "hybrid" ? "Uses 1 Premium weekly episode." : "Uses 1 weekly free credit." };
+    return { ok: true, reason: format === "hybrid" ? "Uses 1 Creator Pro weekly episode." : "Uses 1 weekly free credit." };
   }
   if (state.purchasedCredits >= 1) return { ok: true, reason: "Weekly limit reached. Uses 1 purchased credit." };
-  return { ok: false, reason: "Weekly limit reached. Upgrade to Premium or get an Extra Credits pack." };
+  return { ok: false, reason: "Weekly limit reached. Upgrade to Creator Pro or get an Extra Credits pack." };
 }
 
 function activeCast() {
-  if (state.plan !== "premium") return [];
+  if (!creatorPro()) return [];
   return state.characters.filter((item) => draft.characterIds.includes(item.id)).slice(0, 3);
 }
 
@@ -1335,6 +1676,8 @@ function composeDrama(id) {
     motif: MOTIF_BY_GENRE[draft.genre] || "orchard",
     palette: PALETTE_BY_GENRE[draft.genre] || "orchard",
     logline: synopsis || beats[0] || "An original short drama.",
+    origin: "ai",
+    authorId: "you",
     userMade: true,
     episodes: [
       { number: 1, title: draft.title.trim() || "Pilot", format, locked: false, scenes },
@@ -1352,13 +1695,48 @@ function composeDrama(id) {
   };
 }
 
+function composeTraditional(id) {
+  const motif = draft.genre === "Thriller" ? "market" : "harbor";
+  const palette = motif;
+  const title = draft.title.trim() || "Untitled";
+  const episodeTitle = draft.episodeTitle.trim() || title;
+  const number = Math.max(1, Number(draft.episodeNumber) || 1);
+  const clip = SAMPLE_CLIPS[draft.clipId];
+  const line = clip ? clip.blurb : (draft.fileName ? `Uploaded clip · ${draft.fileName}` : "A filmed vertical scene.");
+  const scenes = [0, 1, 2].map((variant) => filmed(variant, line, `${episodeTitle} · episode ${number}`));
+  return {
+    id,
+    title,
+    genre: draft.genre,
+    motif,
+    palette,
+    origin: "filmed",
+    authorId: "you",
+    logline: line,
+    userMade: true,
+    episodes: [
+      { number, title: episodeTitle, format: "filmed", locked: false, scenes },
+      {
+        number: number + 1,
+        title: "The Next Reel",
+        format: "filmed",
+        locked: true,
+        scenes: [
+          filmed(1, "The next reel is locked until the community boosts it.", "Shot on location. No AI credits spent."),
+          filmed(2, "When it unlocks, it plays as Original · Filmed.", episodeTitle),
+        ],
+      },
+    ],
+  };
+}
+
 function chargeForPublish(format) {
   if (format === "full") {
     if (state.purchasedCredits < 2) return false;
     state.purchasedCredits -= 2;
     return true;
   }
-  if (format === "hybrid" && state.plan !== "premium") return false;
+  if (format === "hybrid" && !creatorPro()) return false;
   if (weeklyRemaining() >= 1) {
     state.weeklyUsed += 1;
     return true;
@@ -1378,7 +1756,8 @@ function storyErrors() {
 }
 
 function stepsHTML() {
-  return `<ol class="steps">${["Story", "Cast", "Format", "Preview"].map((label, index) => {
+  const labels = draft.path === "traditional" ? ["Upload", "Preview"] : ["Story", "Cast", "Format", "Preview"];
+  return `<ol class="steps">${labels.map((label, index) => {
     const number = index + 1;
     const cls = number === draft.step ? "current" : number < draft.step ? "done" : "";
     return `<li class="${cls}"><strong>${number}</strong>${label}</li>`;
@@ -1396,12 +1775,12 @@ function storyHTML() {
 }
 
 function castHTML() {
-  const locked = state.plan !== "premium";
+  const locked = !creatorPro();
   const cards = state.characters.map((item) => {
     const on = !locked && draft.characterIds.includes(item.id);
     return `<button type="button" class="cast-card ${locked ? "is-locked" : ""}" data-action="toggle-character" data-id="${esc(item.id)}" aria-pressed="${on}">
       ${portraitSVG(item.id, item.hue)}
-      <span><strong>${esc(item.name)}</strong><small>${esc(item.role)} · ${esc(item.voice)}${locked ? " · Premium" : ""}</small></span>
+      <span><strong>${esc(item.name)}</strong><small>${esc(item.role)} · ${esc(item.voice)}${locked ? " · Creator Pro" : ""}</small></span>
     </button>`;
   }).join("");
   const form = locked ? "" : `<h3>Add a saved character</h3>
@@ -1411,7 +1790,7 @@ function castHTML() {
     ${draft.castError ? `<div class="errors">${esc(draft.castError)}</div>` : ""}
     <button type="button" class="btn-ghost btn-block" data-action="add-character">Save character</button>`;
   return `<h2>Saved characters</h2>
-    ${locked ? `<div class="lock-banner"><p><strong>Saved Characters are a Premium feature.</strong> Portraits, roles, and voice tones stay reusable across episodes when you simulate Premium.</p><button type="button" class="btn-primary btn-block" data-action="goto-plans">View Premium</button></div>` : `<p class="fine">Choose up to 3. They show up in the preview.</p>`}
+    ${locked ? `<div class="lock-banner"><p><strong>Saved Characters are a Creator Pro feature.</strong> Portraits, roles, and voice tones stay reusable across episodes when you simulate Creator Pro.</p><button type="button" class="btn-primary btn-block" data-action="goto-plans">View Creator Pro</button></div>` : `<p class="fine">Choose up to 3. They show up in the preview.</p>`}
     <div class="cast-grid">${cards}</div>
     ${form}
     <p class="fine">You can continue with an original cast${locked ? " on Free" : ""}.</p>`;
@@ -1431,9 +1810,9 @@ function formatCard(id, title, tag, copy) {
 function formatHTML() {
   const remaining = weeklyRemaining();
   const limit = remaining === 0 ? `<div class="limit-banner">
-      <p><strong>Weekly limit reached.</strong> ${state.plan === "premium" ? "Premium includes 3 episodes/week." : "Free includes 1 Illustrated + Voice episode/week."} ${state.purchasedCredits > 0 ? "Illustrated or Hybrid can spend 1 purchased credit. Full AI Video spends 2." : "Upgrade to Premium for 3 episodes/week, or grab an Extra Credits pack."}</p>
+      <p><strong>Weekly limit reached.</strong> ${creatorPro() ? "Creator Pro includes 3 hybrid episodes/week." : "Free includes 1 AI episode/week. Traditional uploads stay unlimited."} ${state.purchasedCredits > 0 ? "Illustrated or Hybrid can spend 1 purchased credit. Full AI Video spends 2." : "Upgrade to Creator Pro for 3 episodes/week, or grab an Extra Credits pack."}</p>
       <div class="btn-row">
-        ${state.plan === "premium" ? "" : '<button type="button" class="btn-ghost" data-action="goto-plans">Upgrade to Premium</button>'}
+        ${creatorPro() ? "" : '<button type="button" class="btn-ghost" data-action="goto-plans">Upgrade to Creator Pro</button>'}
         <button type="button" class="btn-primary" data-action="goto-packs">Get an Extra Credits pack</button>
       </div>
     </div>` : "";
@@ -1444,8 +1823,8 @@ function formatHTML() {
     </div>
     ${limit}
     <div class="format-list">
-      ${formatCard("illustrated", "Illustrated + Voice", "Included in Free and Premium", "Free includes 1 episode/week. Premium includes it too. Painted scenes, Ken Burns motion, and voice subtitles.")}
-      ${formatCard("hybrid", "Hybrid + AI Video Climax", "Included in Premium · $14.99/mo", "3 episodes/week on Premium. Illustrated scenes, then an AI Video climax. Premium also unlocks saved characters and removes simulated ads.")}
+      ${formatCard("illustrated", "Illustrated + Voice", "Included in Free and Creator Pro", "Free includes 1 AI episode/week. Creator Pro includes it too. Painted scenes, Ken Burns motion, and voice subtitles.")}
+      ${formatCard("hybrid", "Hybrid + AI Video Climax", "Included in Creator Pro · $14.99/mo", "3 hybrid episodes/week on Creator Pro, plus saved characters, analytics, and no ads.")}
       ${formatCard("full", "Full AI Video", "Requires Extra Credits · 2 credits", "Every scene renders as an AI Video climax. This spend uses purchased credits only.")}
     </div>`;
 }
@@ -1459,14 +1838,17 @@ function previewHTML() {
       <p class="fine">No model is called. This is a local timing preview.</p>
     </div>`;
   }
-  const palette = PALETTE_BY_GENRE[draft.genre] || "orchard";
-  return `<p class="fine">${esc(formatAvailability(draft.format).ok ? `Publishing ${formatAvailability(draft.format).reason.charAt(0).toLowerCase()}${formatAvailability(draft.format).reason.slice(1)}` : formatAvailability(draft.format).reason)}</p>
+  const palette = draft.path === "traditional" ? (draft.genre === "Thriller" ? "market" : "harbor") : (PALETTE_BY_GENRE[draft.genre] || "orchard");
+  const costLine = draft.path === "traditional"
+    ? "Publishing uses 0 AI credits. Unlimited on Free and Creator Pro."
+    : (formatAvailability(draft.format).ok ? `Publishing ${formatAvailability(draft.format).reason.charAt(0).toLowerCase()}${formatAvailability(draft.format).reason.slice(1)}` : formatAvailability(draft.format).reason);
+  return `<p class="fine">${esc(costLine)}</p>
     <div class="preview" style="--grade:${esc(gradeFor(palette))}">
       <div class="stage" data-stage></div>
       <div class="vignette"></div>
       <div class="grade"></div>
       <div class="preview-ui">
-        <span class="ai-pill">AI-Generated Drama</span>
+        <span class="${draft.path === "traditional" ? "origin-pill is-filmed" : "origin-pill is-ai"}">${draft.path === "traditional" ? "Original · Filmed" : "AI-Generated Drama"}</span>
         <span class="format-badge is-illustrated" data-format data-kind=""></span>
         <h3 class="preview-title">${esc(draft.title || "Untitled")}</h3>
         <p class="subtitle" data-subtitle></p>
@@ -1482,36 +1864,83 @@ function previewHTML() {
 }
 
 function footerHTML() {
+  if (!draft.path) return "";
+  const last = draft.path === "traditional" ? 2 : 4;
   if (draft.step === 1) {
-    return '<div class="wizard-footer"><button type="button" class="btn-primary" data-action="next">Next</button></div>';
+    return `<div class="wizard-footer"><button type="button" class="btn-ghost" data-action="back">Back</button><button type="button" class="btn-primary" data-action="next">Next</button></div>`;
   }
-  if (draft.step === 4) {
+  if (draft.step === last) {
     return `<div class="wizard-footer">
       <button type="button" class="btn-ghost" data-action="back">Back</button>
       <button type="button" class="btn-primary" data-action="publish" ${draft.ready ? "" : "disabled"}>Publish to Feed (Demo)</button>
     </div>`;
   }
   const avail = formatAvailability(draft.format);
-  const disabled = draft.step === 3 && !avail.ok ? "disabled" : "";
-  const label = draft.step === 3 ? "Render preview" : "Next";
+  const disabled = draft.path !== "traditional" && draft.step === 3 && !avail.ok ? "disabled" : "";
+  const label = draft.path !== "traditional" && draft.step === 3 ? "Render preview" : "Next";
   return `<div class="wizard-footer">
     <button type="button" class="btn-ghost" data-action="back">Back</button>
     <button type="button" class="btn-primary" data-action="next" ${disabled}>${label}</button>
   </div>`;
 }
 
+function gateHTML() {
+  return `<div class="path-list">
+    <button type="button" class="format-card path-card" data-action="choose-path" data-path="traditional">
+      <span class="price-tag">0 AI credits · unlimited</span>
+      <strong>Traditional Upload (No AI)</strong>
+      <p>Upload a vertical clip up to 90 seconds, or use a sample. Free on every plan, including Free and Creator Pro. Publishes as Original · Filmed.</p>
+    </button>
+    <button type="button" class="format-card path-card" data-action="choose-path" data-path="ai">
+      <span class="price-tag">Uses your AI episode quota</span>
+      <strong>Create with AI</strong>
+      <p>The four-step studio: story, saved characters, Illustrated + Voice, Hybrid climax, or Full AI Video. Publishes as AI-Generated Drama.</p>
+    </button>
+  </div>`;
+}
+
+function uploadHTML() {
+  const selected = SAMPLE_CLIPS[draft.clipId];
+  return `${draft.showErrors && draft.errors.length ? `<div class="errors">${draft.errors.map(esc).join("<br>")}</div>` : ""}
+    <h2>Traditional Upload (No AI)</h2>
+    <p class="fine">Costs <strong>0 AI credits</strong>. Unlimited on Free and Creator Pro. Vertical clips only, 90 seconds max.</p>
+    <div class="path-list">
+      ${Object.values(SAMPLE_CLIPS).map((clip) => `<button type="button" class="format-card ${draft.clipId === clip.id ? "selected" : ""}" data-action="pick-clip" data-clip="${clip.id}" aria-pressed="${draft.clipId === clip.id}"><strong>${esc(clip.title)}</strong><p>${esc(clip.blurb)} · ${clip.duration}s sample</p></button>`).join("")}
+    </div>
+    <label class="field"><span>Or choose a vertical clip</span><input type="file" accept="video/*" data-field="clipfile"></label>
+    ${draft.fileName ? `<p class="fine">Selected file: ${esc(draft.fileName)}${draft.duration ? ` · ${Math.round(draft.duration)}s` : ""}</p>` : ""}
+    ${draft.fileError ? `<div class="errors">${esc(draft.fileError)}</div>` : ""}
+    <label class="field"><span>Series title</span><input type="text" data-field="title" maxlength="60" value="${esc(draft.title)}" placeholder="Series title"></label>
+    <label class="field"><span>Genre</span><select data-field="genre">${GENRES.map((genre) => `<option value="${esc(genre)}" ${draft.genre === genre ? "selected" : ""}>${esc(genre)}</option>`).join("")}</select></label>
+    <label class="field"><span>Episode title</span><input type="text" data-field="episodeTitle" maxlength="60" value="${esc(draft.episodeTitle)}" placeholder="Episode title"></label>
+    <label class="field"><span>Episode number</span><input type="text" data-field="episodeNumber" maxlength="3" value="${esc(draft.episodeNumber)}" placeholder="1"></label>
+    ${selected ? `<p class="fine">Sample ready. You can still rename the series before you publish.</p>` : ""}`;
+}
+
 function renderCreate() {
   const screen = document.querySelector('[data-screen="create"]');
-  const body = draft.step === 1 ? storyHTML() : draft.step === 2 ? castHTML() : draft.step === 3 ? formatHTML() : previewHTML();
-  screen.innerHTML = `<div class="wizard-scroll"><p class="page-kicker"><span data-brand></span> Studio</p><h2 class="page-title">Create</h2>${stepsHTML()}${body}</div>${footerHTML()}`;
+  let body = gateHTML();
+  if (draft.path === "traditional") body = draft.step === 1 ? uploadHTML() : previewHTML();
+  else if (draft.path === "ai") body = draft.step === 1 ? storyHTML() : draft.step === 2 ? castHTML() : draft.step === 3 ? formatHTML() : previewHTML();
+  const steps = draft.path ? stepsHTML() : "";
+  screen.innerHTML = `<div class="wizard-scroll"><p class="page-kicker"><span data-brand></span> Studio</p><h2 class="page-title">Create</h2>${modeToggleHTML()}${steps}${body}</div>${footerHTML()}`;
   applyBrand(screen);
-  if (draft.step === 4 && !draft.ready && !draft.rendering) {
+  syncChrome();
+  const previewStep = draft.path === "traditional" ? 2 : 4;
+  if (draft.path && draft.step === previewStep && !draft.ready && !draft.rendering) {
     draft.rendering = true;
     startRender();
-  } else if (draft.step === 4 && draft.ready) {
+  } else if (draft.path && draft.step === previewStep && draft.ready) {
     player.sceneKey = "";
     beginPreviewPlayback(player.mode !== "preview");
   }
+}
+
+function modeToggleHTML() {
+  return `<div class="mode-toggle" role="group" aria-label="App mode" style="margin-bottom:12px">
+    <button type="button" data-action="set-mode" data-mode="viewer" aria-pressed="${state.appMode === "viewer"}">Viewer Mode</button>
+    <button type="button" data-action="set-mode" data-mode="creator" aria-pressed="${state.appMode === "creator"}">Creator Mode</button>
+  </div>`;
 }
 
 function startRender() {
@@ -1519,7 +1948,9 @@ function startRender() {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const total = reduced ? 420 : 2600;
   const started = performance.now();
-  const phases = ["Casting voices…", "Painting scenes…", "Timing subtitles…", "Rendering the climax…"];
+  const phases = draft.path === "traditional"
+    ? ["Checking the frame…", "Reading the 90-second cut…", "Posting Original · Filmed…"]
+    : ["Casting voices…", "Painting scenes…", "Timing subtitles…", "Rendering the climax…"];
   function frame(now) {
     if (token !== draft.renderToken) return;
     const progress = Math.min(1, (now - started) / total);
@@ -1539,7 +1970,7 @@ function startRender() {
 
 function beginPreviewPlayback(reset) {
   player.mode = "preview";
-  player.preview = composeDrama("preview-draft");
+  player.preview = draft.path === "traditional" ? composeTraditional("preview-draft") : composeDrama("preview-draft");
   if (reset) {
     player.offset = 0;
     player.anchor = performance.now();
@@ -1550,7 +1981,30 @@ function beginPreviewPlayback(reset) {
   ensureTick();
 }
 
+function uploadErrors() {
+  const errors = [];
+  if (draft.title.trim().length < 2) errors.push("Add a series title.");
+  if (draft.episodeTitle.trim().length < 2) errors.push("Add an episode title.");
+  if (!draft.clipId && !draft.fileName) errors.push("Choose a sample clip or a video file.");
+  if (draft.fileError) errors.push(draft.fileError);
+  if (draft.duration > 90) errors.push("Clips must be 90 seconds or shorter.");
+  return errors;
+}
+
 function goNext() {
+  if (draft.path === "traditional" && draft.step === 1) {
+    draft.errors = uploadErrors();
+    draft.showErrors = draft.errors.length > 0;
+    if (draft.showErrors) {
+      renderCreate();
+      return;
+    }
+    draft.ready = false;
+    draft.rendering = false;
+    draft.step = 2;
+    renderCreate();
+    return;
+  }
   if (draft.step === 1) {
     draft.errors = storyErrors();
     draft.showErrors = draft.errors.length > 0;
@@ -1562,6 +2016,7 @@ function goNext() {
     renderCreate();
     return;
   }
+  if (draft.path === "traditional") return;
   if (draft.step === 2) {
     draft.step = 3;
     if (!formatAvailability(draft.format).ok) {
@@ -1590,7 +2045,14 @@ function goBack() {
     player.playing = false;
     player.mode = "feed";
   }
-  draft.step = Math.max(1, draft.step - 1);
+  if (draft.step <= 1) {
+    draft.path = null;
+    draft.step = 1;
+    draft.ready = false;
+    renderCreate();
+    return;
+  }
+  draft.step -= 1;
   renderCreate();
 }
 
@@ -1602,14 +2064,15 @@ function fillSample() {
   draft.showErrors = false;
   draft.errors = [];
   draft.ready = false;
+  draft.path = "ai";
   draft.step = 1;
   renderCreate();
   toast("Sample story loaded.");
 }
 
 function toggleCharacter(id) {
-  if (state.plan !== "premium") {
-    toast("Saved Characters are a Premium feature.");
+  if (!creatorPro()) {
+    toast("Saved Characters are a Creator Pro feature.");
     return;
   }
   const selected = new Set(draft.characterIds);
@@ -1623,7 +2086,7 @@ function toggleCharacter(id) {
 }
 
 function addCharacter() {
-  if (state.plan !== "premium") return;
+  if (!creatorPro()) return;
   const name = (document.querySelector("[data-field=castName]")?.value || draft.castName).trim();
   const role = (document.querySelector("[data-field=castRole]")?.value || draft.castRole).trim() || "Original";
   const voice = document.querySelector("[data-field=castVoice]")?.value || draft.castVoice || "Warm";
@@ -1657,13 +2120,14 @@ function pickFormat(format) {
 
 function publishDraft() {
   if (!draft.ready || draft.publishing) return;
-  if (!formatAvailability(draft.format).ok || !chargeForPublish(draft.format)) {
+  const traditional = draft.path === "traditional";
+  if (!traditional && (!formatAvailability(draft.format).ok || !chargeForPublish(draft.format))) {
     toast("Not enough credits for this format.");
     renderCreate();
     return;
   }
   draft.publishing = true;
-  const drama = composeDrama(`user-${Date.now()}`);
+  const drama = traditional ? composeTraditional(`user-${Date.now()}`) : composeDrama(`user-${Date.now()}`);
   state.userDramas.unshift(drama);
   state.boosts[drama.id] = { current: 0, supporters: [] };
   state.comments[drama.id] = [];
@@ -1684,55 +2148,120 @@ function publishDraft() {
   toast("Published to your feed (demo).");
 }
 
-function setPlan(plan) {
-  if (plan !== "free" && plan !== "premium") return;
-  state.plan = plan;
+function setMode(mode) {
+  if (mode !== "viewer" && mode !== "creator") return;
+  state.appMode = mode;
   save();
-  document.querySelectorAll("[data-ad]").forEach((el) => {
-    el.hidden = plan !== "free";
-  });
-  toast(plan === "premium" ? "Prototype plan set to Premium. $0 charged." : "Prototype plan set to Free. $0 charged.");
+  syncChrome();
+  document.querySelectorAll("[data-ad]").forEach((el) => { el.hidden = !adsOn(); });
   if (currentTab === "plans") renderPlans();
   if (currentTab === "create") renderCreate();
+  toast(mode === "creator" ? "Creator Mode. Quotas, uploads, and earnings are on this profile." : "Viewer Mode. Plans here are Free and Viewer Plus.");
+}
+
+function setViewerPlan(plan) {
+  if (plan !== "free" && plan !== "plus") return;
+  state.viewerPlan = plan;
+  state.appMode = "viewer";
+  save();
+  document.querySelectorAll("[data-ad]").forEach((el) => { el.hidden = !adsOn(); });
+  toast(plan === "plus" ? "Viewer Plus is on. Ad-free and Early access. $0 charged." : "Viewer plan set to Free. $0 charged.");
+  renderPlans();
+  syncChrome();
+}
+
+function setCreatorPlan(plan) {
+  if (plan !== "free" && plan !== "pro") return;
+  state.creatorPlan = plan;
+  state.appMode = "creator";
+  save();
+  document.querySelectorAll("[data-ad]").forEach((el) => { el.hidden = !adsOn(); });
+  toast(plan === "pro" ? "Creator Pro is on. 3 hybrid episodes/week, saved characters, analytics, no ads. $0 charged." : "Creator plan set to Free. $0 charged.");
+  if (currentTab === "create") renderCreate();
+  renderPlans();
+  syncChrome();
+}
+
+function setFilter(filter) {
+  if (!["all", "filmed", "ai"].includes(filter)) return;
+  state.feedFilter = filter;
+  save();
+  syncChrome();
+  renderFeed();
+  const visible = getVisibleDramas();
+  if (!visible.length) return;
+  if (!visible.some((drama) => drama.id === player.dramaId)) scrollToDrama(visible[0].id);
+  else {
+    sizeCards();
+    alignFeed(player.dramaId);
+    updateFrame(true);
+  }
 }
 
 function plansHTML() {
+  const you = earningsFor("you");
   const allowance = weeklyAllowance();
   const remaining = weeklyRemaining();
   const usedShown = Math.min(state.weeklyUsed, allowance);
   const pct = allowance ? Math.min(100, (state.weeklyUsed / allowance) * 100) : 0;
   const yours = state.userDramas.length
-    ? `<div class="your-list">${state.userDramas.map((drama) => `<button type="button" class="your-btn" data-action="open-drama" data-id="${esc(drama.id)}"><strong>${esc(drama.title)}</strong><small>${esc(drama.genre)} · ${esc(formatName(drama.episodes[0].format))}</small></button>`).join("")}</div>`
+    ? `<div class="your-list">${state.userDramas.map((drama) => `<button type="button" class="your-btn" data-action="open-drama" data-id="${esc(drama.id)}"><strong>${esc(drama.title)}</strong><small>${esc(drama.genre)} · ${esc(originLabel(drama))}</small></button>`).join("")}</div>`
     : '<p class="empty">No episodes published yet. Create one in the studio.</p>';
+  const creatorBlock = state.appMode === "creator" ? `
+    <div class="meter">
+      <div class="meter-top"><span>Weekly AI episode quota</span><span>${usedShown} / ${allowance} used</span></div>
+      <div class="bar" role="meter" aria-valuemin="0" aria-valuemax="${allowance}" aria-valuenow="${usedShown}" aria-label="Weekly AI episodes used"><div style="width:${pct}%"></div></div>
+      <p>Weekly Free Credits remaining: <strong data-testid="weekly-remaining">${remaining}</strong></p>
+      <p class="fine">${creatorPro() ? "Creator Pro includes 3 hybrid AI episodes/week, saved characters, analytics, and no ads. Traditional uploads stay unlimited." : "Free includes 1 AI episode/week and unlimited traditional uploads."}</p>
+    </div>
+    <div class="section-head"><h2>Creator Earnings</h2><p class="fine" data-testid="followers">${you.followers} followers · <span data-testid="subscribers">${you.subs} paid subscribers</span></p></div>
+    <div class="earn-banner" data-testid="keep-rate">Creators keep 90% of net revenue (after payment processing fees)</div>
+    <div class="earn-grid">
+      <article class="earn-card">
+        <span>Followers</span><strong>${you.followers}</strong>
+        <p class="fine">Free follows. They do not pay and they are not part of the revenue math.</p>
+      </article>
+      <article class="earn-card">
+        <span>Paid subscribers · $2.99/mo</span><strong>${you.subs}</strong>
+        <p class="fine">Gross ${money(you.subGross)}. Processing ${money(you.subFee)}. Net ${money(you.subNet)}. Your 90% is ${money(you.subKeep)}.</p>
+      </article>
+      <article class="earn-card" data-testid="ad-share">
+        <span>Ad revenue share</span><strong>${money(you.adKeep)}</strong>
+        <p class="fine">This is a share of actual ad revenue on verified views, not a flat rate per view. Raw plays this month: ${AUTHORS.you.viewsRaw.toLocaleString("en-US")}. Verified views: ${AUTHORS.you.viewsVerified.toLocaleString("en-US")}. A view counts only after 3 seconds of real playback and a device check. More than 40 plays a minute from one device are excluded. Gross ad pool ${money(you.grossAds)}. Processing ${money(you.adFee)}. Net ${money(you.adNet)}. Your 90% is ${money(you.adKeep)}.</p>
+      </article>
+      <article class="earn-card"><span>Estimated this month</span><strong data-testid="earnings-total">${money(you.total)}</strong></article>
+    </div>
+    ${creatorPro() ? `<div class="section-head"><h2>Analytics</h2></div><div class="earn-card"><p>Completion 68% · Saves 214 · Verified view rate 76%. Simulated for Creator Pro.</p></div>` : `<div class="lock-banner"><p><strong>Analytics is a Creator Pro feature.</strong> Upgrade to see completion, saves, and the verified view rate.</p></div>`}
+    <div class="section-head" id="plan-cards"><h2>Creator Plans</h2></div>
+    <div class="plan-list">
+      ${planCard("set-creator-plan", "free", state.creatorPlan === "free", "Free", "$0/mo", ["1 AI episode/week", "Unlimited traditional uploads", "Simulated ads"], "Use Free")}
+      ${planCard("set-creator-plan", "pro", state.creatorPlan === "pro", "Creator Pro", "$14.99/mo", ["3 Hybrid AI episodes/week", "Saved characters", "Analytics", "No ads"], "Use Creator Pro")}
+    </div>` : `
+    <div class="section-head" id="plan-cards"><h2>Viewer Plans</h2><p class="fine">More affordable than creating. Switch to Creator Mode for upload quotas and earnings.</p></div>
+    <div class="plan-list">
+      ${planCard("set-viewer-plan", "free", state.viewerPlan === "free", "Free", "$0/mo", ["Watch the full feed", "Simulated ads", "Follow creators for free"], "Use Free")}
+      ${planCard("set-viewer-plan", "plus", state.viewerPlan === "plus", "Viewer Plus", "$4.99/mo", ["Ad-free", "Early access"], "Use Viewer Plus")}
+    </div>
+    <p class="fine">Early access marks episode 3 and later while Viewer Plus is on. $0 is charged in this prototype.</p>`;
   return `<div class="plans-scroll">
     <p class="page-kicker"><span data-brand></span></p>
     <div class="profile">
-      ${portraitSVG("jordan", 262)}
-      <div><h2>Jordan Hale</h2><p class="fine">Preview profile · ${state.plan === "premium" ? "Premium" : "Free"}</p></div>
+      ${portraitSVG("jordan", 48)}
+      <div>
+        <h2>Jordan Hale</h2>
+        <p class="fine">${state.appMode === "creator" ? "Creator Mode" : "Viewer Mode"} · ${state.appMode === "creator" ? (creatorPro() ? "Creator Pro" : "Free") : (viewerPlus() ? "Viewer Plus" : "Free")}</p>
+        <button type="button" class="btn-ghost" data-action="author" data-author="you">Open your author profile</button>
+      </div>
     </div>
-    <p class="fine">Prototype plan toggle — switch to test limits. No payment is made.</p>
-    <div class="segment" role="group" aria-label="Prototype plan toggle">
-      <button type="button" data-action="set-plan" data-plan="free" aria-pressed="${state.plan === "free"}">Free</button>
-      <button type="button" data-action="set-plan" data-plan="premium" aria-pressed="${state.plan === "premium"}">Premium</button>
-    </div>
-    <div class="meter">
-      <div class="meter-top"><span>Weekly episode quota</span><span>${usedShown} / ${allowance} used</span></div>
-      <div class="bar" role="meter" aria-valuemin="0" aria-valuemax="${allowance}" aria-valuenow="${usedShown}" aria-label="Weekly episodes used"><div style="width:${pct}%"></div></div>
-      <p>Weekly Free Credits remaining: <strong data-testid="weekly-remaining">${remaining}</strong></p>
-      <p class="fine">${state.plan === "premium" ? "Premium includes 3 episodes/week, Hybrid + AI Video climax, saved characters, and no ads." : "Free includes 1 Illustrated + Voice episode/week."}</p>
-    </div>
+    <p class="fine">Prototype toggles. No payment is made.</p>
+    ${modeToggleHTML()}
+    ${creatorBlock}
     <div class="meter">
       <div class="meter-top"><span>Purchased Extra Credits</span><strong data-testid="purchased-balance">${state.purchasedCredits}</strong></div>
       <p class="fine">1 credit produces 1 Illustrated or Hybrid episode. Full AI Video costs 2. Only purchased credits can be donated, and they cannot be redeemed for cash.</p>
     </div>
-    <div class="section-head"><h2>Your episodes</h2></div>
-    ${yours}
-    <div class="section-head" id="plan-cards"><h2>Plans</h2><p class="fine">Simulated membership. $0 is charged in this prototype.</p></div>
-    <div class="plan-list">
-      ${planCard("free", "Free", "$0/mo", ["1 episode/week", "Illustrated + Voice", "Community boosts", "Simulated ads"], "Switch to Free")}
-      ${planCard("premium", "Premium", "$14.99/mo", ["3 episodes/week", "Hybrid + AI Video climax", "Saved characters", "No ads"], "Switch to Premium")}
-    </div>
-    <div class="section-head" id="packs"><h2>Extra Credits</h2><p class="fine">Priced in episodes. No opaque coins. A pack adds purchased credits you can donate or spend.</p></div>
+    ${state.appMode === "creator" ? `<div class="section-head"><h2>Your episodes</h2></div>${yours}` : ""}
+    <div class="section-head" id="packs"><h2>Extra Credits</h2><p class="fine">Priced in episodes. No opaque coins. A pack adds purchased credits you can donate or spend on AI episodes.</p></div>
     <div class="pack-list">
       <button type="button" class="pack-card" data-action="buy-pack" data-pack="3"><strong>+3 Episodes · $4.99</strong><small class="fine">Tap for simulated checkout</small></button>
       <button type="button" class="pack-card" data-action="buy-pack" data-pack="8"><strong>+8 Episodes · $9.99</strong><small class="fine">Tap for simulated checkout</small></button>
@@ -1740,16 +2269,15 @@ function plansHTML() {
     <div class="section-head"><h2>Demo data</h2></div>
     ${resetArmed
       ? '<div class="btn-row"><button type="button" class="btn-ghost" data-action="reset-cancel">Cancel</button><button type="button" class="btn-danger" data-action="reset-confirm">Confirm reset</button></div>'
-      : '<button type="button" class="btn-danger btn-block" data-action="reset-ask">Reset Demo Data</button><p class="fine">Clears likes, comments, boosts, credits, the plan, added characters, and episodes you published.</p>'}
+      : '<button type="button" class="btn-danger btn-block" data-action="reset-ask">Reset Demo Data</button><p class="fine">Clears likes, comments, boosts, credits, follows, subscriptions, plans, and episodes you published.</p>'}
   </div>`;
 }
 
-function planCard(id, name, fee, perks, label) {
-  const current = state.plan === id;
+function planCard(action, id, current, name, fee, perks, label) {
   return `<article class="plan-card ${current ? "current" : ""}">
     <header><h3>${name}</h3><span class="fee">${fee}</span></header>
     <ul>${perks.map((perk) => `<li>${perk}</li>`).join("")}</ul>
-    <button type="button" class="${current ? "btn-ghost" : "btn-primary"} btn-block" data-action="set-plan" data-plan="${id}" ${current ? "disabled" : ""}>${current ? "Current plan" : label}</button>
+    <button type="button" class="${current ? "btn-ghost" : "btn-primary"} btn-block" data-action="${action}" data-plan="${id}" ${current ? "disabled" : ""}>${current ? "Current plan" : label}</button>
   </article>`;
 }
 
@@ -1775,6 +2303,104 @@ function resetDemo() {
   renderFeed();
   showTab("plans");
   toast("Demo data reset.");
+}
+
+function openAuthor(authorId) {
+  const author = AUTHORS[authorId];
+  if (!author) return;
+  const following = Boolean(state.following[authorId]);
+  const subscribed = Boolean(state.subscribed[authorId]);
+  const series = getAllDramas().filter((drama) => drama.authorId === authorId);
+  openModal(`<div class="overlay"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="author-title" data-testid="author-sheet">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <div class="profile">${portraitSVG(`${authorId}-sheet`, author.hue)}
+        <div><p class="eyebrow">${esc(author.handle)}</p><h2 id="author-title">${esc(author.name)}</h2></div>
+      </div>
+      <button type="button" class="icon-btn" data-action="close-modal" data-autofocus aria-label="Close">×</button>
+    </div>
+    <p>${esc(author.bio)}</p>
+    <div class="balances">
+      <div class="balance-card"><span>Followers</span><strong data-testid="author-followers">${followerCount(authorId)}</strong></div>
+      <div class="balance-card"><span>Paid subscribers</span><strong data-testid="author-subscribers">${subscriberCount(authorId)}</strong></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn-ghost" data-action="follow" data-author="${esc(authorId)}" aria-pressed="${following}">${following ? "Following" : "Follow"}</button>
+      <button type="button" class="btn-primary" data-action="subscribe" data-author="${esc(authorId)}" ${subscribed ? "disabled" : ""}>${subscribed ? "Subscribed" : "Subscribe ($2.99/mo)"}</button>
+    </div>
+    <h3>Series</h3>
+    <div class="your-list">${series.map((drama) => `<button type="button" class="your-btn" data-action="open-drama" data-id="${esc(drama.id)}"><strong>${esc(drama.title)}</strong><small>${esc(originLabel(drama))}</small></button>`).join("") || '<p class="empty">No series yet.</p>'}</div>
+  </div></div>`);
+}
+
+function toggleFollow(authorId) {
+  if (!AUTHORS[authorId]) return;
+  state.following[authorId] = !state.following[authorId];
+  save();
+  refreshAuthor(authorId);
+  toast(state.following[authorId] ? `Following ${AUTHORS[authorId].name}. Free.` : `Unfollowed ${AUTHORS[authorId].name}.`);
+}
+
+function openSubscribe(authorId) {
+  const author = AUTHORS[authorId];
+  if (!author) return;
+  if (state.subscribed[authorId]) {
+    toast(`You already subscribe to ${author.name}.`);
+    return;
+  }
+  openModal(`<div class="overlay"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <h2 id="checkout-title">Prototype Simulation — $0 charged</h2>
+      <button type="button" class="icon-btn" data-action="close-modal" data-autofocus aria-label="Close">×</button>
+    </div>
+    <p class="lede">This is a demo checkout. Nothing is charged and no payment is processed.</p>
+    <p class="goal-line">Subscribe to ${esc(author.name)} · $2.99/mo</p>
+    <p>Paid subscribers are part of creator earnings. Creators keep 90% of net revenue after payment processing fees.</p>
+    <div class="btn-row">
+      <button type="button" class="btn-ghost" data-action="close-modal">Cancel</button>
+      <button type="button" class="btn-primary" data-action="confirm-subscribe" data-author="${esc(authorId)}">Subscribe · $0 charged</button>
+    </div>
+  </div></div>`);
+}
+
+function confirmSubscribe(authorId) {
+  if (!AUTHORS[authorId] || state.subscribed[authorId]) return;
+  state.subscribed[authorId] = true;
+  save();
+  closeModal();
+  refreshAuthor(authorId);
+  if (currentTab === "plans") renderPlans();
+  toast(`Subscribed to ${AUTHORS[authorId].name}. $0 charged.`);
+}
+
+function refreshAuthor(authorId) {
+  getVisibleDramas().forEach((drama) => {
+    if (drama.authorId === authorId) updateCardMeta(getCard(drama.id), drama);
+  });
+  if (document.querySelector("[data-testid=author-sheet]")) openAuthor(authorId);
+}
+
+function readClipFile(file) {
+  draft.clipId = "";
+  draft.fileName = file.name;
+  draft.fileError = "";
+  draft.duration = 0;
+  const url = URL.createObjectURL(file);
+  const video = document.createElement("video");
+  video.preload = "metadata";
+  video.onloadedmetadata = () => {
+    draft.duration = Number.isFinite(video.duration) ? video.duration : 0;
+    URL.revokeObjectURL(url);
+    draft.fileError = draft.duration > 90 ? "Clips must be 90 seconds or shorter." : "";
+    renderCreate();
+  };
+  video.onerror = () => {
+    URL.revokeObjectURL(url);
+    draft.fileError = "Could not read that clip on this device. Use a sample clip instead.";
+    renderCreate();
+  };
+  video.src = url;
 }
 
 function toggleLike(id) {
@@ -1828,7 +2454,32 @@ function onClick(event) {
   else if (action === "toggle-character") toggleCharacter(el.dataset.id);
   else if (action === "add-character") addCharacter();
   else if (action === "publish") publishDraft();
-  else if (action === "set-plan") setPlan(el.dataset.plan);
+  else if (action === "set-mode") setMode(el.dataset.mode);
+  else if (action === "set-filter") setFilter(el.dataset.filter);
+  else if (action === "set-viewer-plan") setViewerPlan(el.dataset.plan);
+  else if (action === "set-creator-plan") setCreatorPlan(el.dataset.plan);
+  else if (action === "choose-path") {
+    draft.path = el.dataset.path === "traditional" ? "traditional" : "ai";
+    draft.step = 1;
+    draft.ready = false;
+    draft.rendering = false;
+    renderCreate();
+  } else if (action === "pick-clip") {
+    const clip = SAMPLE_CLIPS[el.dataset.clip];
+    if (!clip) return;
+    draft.clipId = clip.id;
+    draft.fileName = "";
+    draft.fileError = "";
+    draft.duration = clip.duration;
+    if (!draft.title) draft.title = clip.title;
+    if (!draft.episodeTitle) draft.episodeTitle = clip.episodeTitle;
+    draft.genre = clip.genre;
+    draft.episodeNumber = String(clip.episodeNumber);
+    renderCreate();
+  } else if (action === "author") openAuthor(el.dataset.author);
+  else if (action === "follow") toggleFollow(el.dataset.author);
+  else if (action === "subscribe") openSubscribe(el.dataset.author);
+  else if (action === "confirm-subscribe") confirmSubscribe(el.dataset.author);
   else if (action === "buy-pack") openCheckout(el.dataset.pack);
   else if (action === "confirm-pack") confirmPack();
   else if (action === "reset-ask") {
@@ -1839,7 +2490,11 @@ function onClick(event) {
     renderPlans();
   } else if (action === "reset-confirm") resetDemo();
   else if (action === "open-drama") {
+    state.feedFilter = "all";
+    closeModal();
     showTab("watch");
+    renderFeed();
+    syncChrome();
     scrollToDrama(el.dataset.id);
   }
 }
@@ -1847,7 +2502,7 @@ function onClick(event) {
 function onInput(event) {
   const field = event.target.dataset ? event.target.dataset.field : "";
   if (field === "beat") draft.beats[Number(event.target.dataset.index)] = event.target.value;
-  else if (field === "title" || field === "synopsis" || field === "castName" || field === "castRole") draft[field] = event.target.value;
+  else if (field === "title" || field === "synopsis" || field === "castName" || field === "castRole" || field === "episodeTitle" || field === "episodeNumber") draft[field] = event.target.value;
   if (event.target.matches && event.target.matches("[data-action=seek]")) {
     const card = event.target.closest(".card");
     if (card && player.mode === "feed" && card.dataset.drama !== player.dramaId) return;
@@ -1859,6 +2514,7 @@ function onChange(event) {
   const field = event.target.dataset ? event.target.dataset.field : "";
   if (field === "genre") draft.genre = event.target.value;
   if (field === "castVoice") draft.castVoice = event.target.value;
+  if (field === "clipfile" && event.target.files && event.target.files[0]) readClipFile(event.target.files[0]);
 }
 
 function onSubmit(event) {
