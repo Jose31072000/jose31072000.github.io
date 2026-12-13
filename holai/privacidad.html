@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no">
+  <!-- Product name: HolAi. Runtime copy uses BRAND_NAME in app.js. -->
+  <title>HolAi</title>
+  <meta id="meta-description" name="description" content="Borrador del aviso de privacidad de HolAi. No es una política final.">
+  <meta id="meta-app-name" name="application-name" content="HolAi">
+  <meta name="theme-color" content="#123f49">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+  <div class="top">
+    <header class="site-header">
+      <div class="wrap header-bar">
+        <a class="brand" href="index.html">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#9a3412"/>
+            <rect x="9" y="6" width="14" height="20" rx="2.5" fill="#f6f1e8"/>
+            <circle cx="16" cy="22.5" r="1.2" fill="#9a3412"/>
+          </svg>
+          <span data-i18n="brand_name">HolAi</span>
+        </a>
+        <span class="badge" data-i18n="preview_badge">Vista previa</span>
+        <div class="header-tools">
+          <a class="btn-small" href="index.html#alta" data-i18n="nav_signup">Alta</a>
+          <div class="lang-switch" role="group" data-i18n-aria="lang_group" aria-label="Idioma">
+            <button type="button" id="lang-es" aria-pressed="true">Español</button>
+            <button type="button" id="lang-en" aria-pressed="false">English</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="wrap">
+      <nav class="site-nav" data-i18n-aria="nav_label" aria-label="Secciones">
+        <a href="index.html#como-funciona" data-i18n="nav_how">Cómo funciona</a>
+        <a href="index.html#demo" data-i18n="nav_demo">Demo</a>
+        <a href="index.html#precios" data-i18n="nav_pricing">Precios</a>
+        <a href="index.html#preguntas" data-i18n="nav_faq">Preguntas</a>
+        <a href="index.html#alta" data-i18n="nav_signup">Alta</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="contenido" class="prose wrap">
+    <section aria-labelledby="privacy-title">
+      <p class="privacy-banner" data-i18n="privacy_kicker">Borrador. Esto no es una política final ni un consejo legal.</p>
+      <h1 id="privacy-title" data-i18n="privacy_title">Aviso de privacidad (borrador)</h1>
+      <p data-i18n="privacy_intro">HolAi es una vista previa de una recepcionista con inteligencia artificial por teléfono y WhatsApp para contratistas de Austin y el centro de Texas. Este texto dice qué pide el formulario de alta y qué pensamos hacer con esos datos. Hay que revisarlo antes de publicarlo de verdad.</p>
+
+      <h2 data-i18n="privacy_h_collect">Qué pide el formulario</h2>
+      <p data-i18n="privacy_collect">Nombre del negocio, nombre del dueño, servicios, zona, horario, rangos de precio, preguntas frecuentes de tus clientes, idioma preferido, teléfono para avisos, correo y la aceptación para recibir avisos. Hay un campo oculto anti-spam que debe quedar vacío.</p>
+
+      <h2 data-i18n="privacy_h_use">Dónde se guardan</h2>
+      <p data-i18n="privacy_use">Cuando el guardado está configurado, el formulario envía esos datos a la tabla contestaya_signups del proyecto de Supabase indicado en config.js. La tabla conserva ese nombre anterior. En esta vista previa, si la clave pública sigue siendo el marcador de posición, el formulario no envía nada. No pedimos números de tarjeta en este sitio.</p>
+
+      <h2 data-i18n="privacy_h_sms">Avisos por SMS o WhatsApp</h2>
+      <p data-i18n="privacy_sms">Si marcas la casilla, aceptas avisos sobre tu cuenta de HolAi. Pueden aplicar tarifas de mensajes y datos de tu compañía. Puedes cancelar respondiendo STOP.</p>
+
+      <h2 data-i18n="privacy_h_calls">Llamadas</h2>
+      <p data-i18n="privacy_calls">La recepcionista debe decir al inicio que es una asistente de inteligencia artificial y que la llamada puede grabarse. Las reglas para grabar llamadas cambian según el estado. Este borrador no es un consejo legal.</p>
+
+      <h2 data-i18n="privacy_h_track">Rastreo</h2>
+      <p data-i18n="privacy_track">Esta página no carga analítica, anuncios ni fuentes de terceros.</p>
+
+      <h2 data-i18n="privacy_h_contact">Contacto</h2>
+      <p data-i18n="privacy_contact">Este borrador todavía no tiene un correo de contacto. Se agregará antes de una versión final. Cuando exista un canal, podrás pedir que revisemos o borremos lo que enviaste.</p>
+
+      <p><a href="index.html" data-i18n="privacy_back">Volver al inicio</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p data-i18n="footer_rights">© 2026 HolAi</p>
+      <p><a href="privacidad.html" aria-current="page" data-i18n="footer_privacy">Aviso de privacidad (borrador)</a></p>
+      <p data-i18n="footer_preview">Esta página es una vista previa.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
