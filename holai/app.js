@@ -40,9 +40,10 @@
       step3_title: "Recibes el resumen de cada llamada",
       step3_body: "Nombre, dirección, problema, urgencia y horario preferido.",
       demo_title: "Escucha la demo",
-      demo_lead: "Cuando haya un número de demostración, lo verás aquí. Hoy no publicamos un teléfono.",
+      demo_lead: "Llama a este número y habla con la recepcionista de IA.",
       demo_number_label: "Número de la demo",
       demo_number: "Próximamente",
+      demo_note: "Es una demo con un negocio de ejemplo y contesta una IA.",
       transcript_label: "Transcripción de ejemplo",
       demo_flag: "Ejemplo ilustrativo. No es una llamada real, ni un cliente, ni un negocio real.",
       who_assistant: "Asistente",
@@ -178,9 +179,10 @@
       step3_title: "Get a summary of every call",
       step3_body: "Name, address, problem, urgency, and preferred time.",
       demo_title: "Hear the demo",
-      demo_lead: "When a demo number exists, it will show up here. There isn't a public phone number today.",
+      demo_lead: "Call this number and talk to the AI receptionist.",
       demo_number_label: "Demo number",
       demo_number: "Coming soon",
+      demo_note: "This is a demo with a sample business, answered by an AI.",
       transcript_label: "Sample transcript",
       demo_flag: "Illustrative example. Not a real call, customer, or business.",
       who_assistant: "Assistant",
@@ -426,6 +428,21 @@
     button.textContent = button.disabled ? t("sending") : t("submit");
   }
 
+  function applyDemoNumber() {
+    var link = document.getElementById("demo-phone");
+    if (!link) return;
+    var cfg = currentConfig();
+    var display = String(cfg.DEMO_PHONE_DISPLAY || "").trim();
+    var tel = String(cfg.DEMO_PHONE_TEL || "").trim();
+    if (display && /^\+\d{7,15}$/.test(tel)) {
+      link.textContent = display;
+      link.setAttribute("href", "tel:" + tel);
+    } else {
+      link.textContent = t("demo_number");
+      link.removeAttribute("href");
+    }
+  }
+
   function applyPaymentLink() {
     var link = document.getElementById("payment-link");
     if (!link) return;
@@ -479,6 +496,7 @@
     } catch (err) {
       /* ignore quota or private mode */
     }
+    applyDemoNumber();
     fieldErrors.forEach(function (key, fieldId) {
       paintFieldError(fieldId, key);
     });

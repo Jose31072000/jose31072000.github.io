@@ -465,6 +465,20 @@ section {
   font-size: clamp(1.6rem, 6vw, 2.1rem);
 }
 
+.phone-number a.phone-link:link,
+.phone-number a.phone-link:visited {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.demo-note {
+  max-width: 36rem;
+  margin: 0 auto 20px;
+  text-align: center;
+  font-size: 15px;
+}
+
 .flag {
   margin: 0 0 14px;
   padding: 12px 14px;
