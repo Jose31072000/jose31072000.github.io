@@ -562,6 +562,36 @@ section {
   font-weight: 700;
 }
 
+.compare {
+  margin-top: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.compare h3 {
+  margin-top: 0;
+}
+
+.compare-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.compare-list li {
+  padding: 10px 0 10px 14px;
+  border-left: 4px solid var(--line);
+}
+
+.compare-list li.compare-holai {
+  border-left-color: var(--clay);
+  font-weight: 700;
+}
+
 .pay-row {
   display: flex;
   justify-content: center;
